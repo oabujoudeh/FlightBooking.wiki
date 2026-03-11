@@ -1,0 +1,1 @@
+In this meeting we split up the tasks ahead. Some of us couldn't make it however we sent them the tasks assigned to them with an explanation of what we talked about in this meeting.
