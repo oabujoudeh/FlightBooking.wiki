@@ -157,12 +157,8 @@ Findings will be used to validate and refine our user stories and personas.
 2.
 3.
 
-### Needs confirmed (aligns with existing user stories)
+### Needs
 -
--
--
-
-### New needs uncovered (not yet in user stories)
 -
 -
 
