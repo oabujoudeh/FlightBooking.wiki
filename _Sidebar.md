@@ -1,15 +1,24 @@
-## EJO Air — FlightBooking Wiki
-
+# EJO Air — FlightBooking Wiki
 - [[Home]]
 
-**Research & Design**
+## Research & Design
+### Needs-Finding Interviews
+****Templates****
 - [[Informed Consent Protocol|Informed-Consent-Protocol]]
-- [[Product Owner Interview|Product Owner Interview — Flight Booking System]]
 - [[User Interview|User Interview — Flight Booking System]]
+- [[Product Owner Interview|Product Owner Interview — Flight Booking System]]
+
+****Interviews****
+- [[Product Owner Interview |Product Owner Interview]]
+- [[User Interview — Participant A|User Interview — Participant A]]
+- [[User Interview — Participant B|User Interview — Participant B]]
+- [[User Interview — Participant C|User Interview — Participant C]]
+
+****Synthesising****
 - [[User Stories|User-stories]]
 - [[Personas]]
 
-**Meeting Notes**
+## Meeting Notes
 - [[Session 1|Meeting-notes‐1]]
 - [[Session 2|Online-Meeting-notes‐1]]
 - [[Session 3|Meeting notes‐2]]
