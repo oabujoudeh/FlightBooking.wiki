@@ -2,9 +2,9 @@
 ## Participant A — Maddie
 
 ## Meeting Details
-**Date**: [YYYY-MM-DD HH:MM]
+**Date**: 18/02/2026
 **Participant Pseudonym**: Participant A
-**Interviewer(s)**: [Your names]
+**Interviewer(s)**: Joseph Hill
 **Location**: In-person
 **Consent**: ☑ Confirmed verbally
 **Duration**: ~10 minutes
