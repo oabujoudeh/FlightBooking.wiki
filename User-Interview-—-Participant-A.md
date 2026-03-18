@@ -3,10 +3,15 @@
 
 ## Meeting Details
 **Date**: 18/02/2026
+
 **Participant Pseudonym**: Participant A
+
 **Interviewer(s)**: Joseph Hill
+
 **Location**: In-person
+
 **Consent**: ☑ Confirmed verbally
+
 **Duration**: ~10 minutes
 
 ---
