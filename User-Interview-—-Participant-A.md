@@ -174,10 +174,10 @@ Findings will be used to validate and refine our user stories and personas.
 - Price should be fully transparent at the start of the booking flow, not revealed at checkout
 
 ### Quotes worth keeping
-> "I'd never call — that feels really outdated."
-> "If they'd texted me two hours earlier I could have sorted it from home."
-> "I've got status with one airline and half the time the desk staff don't seem to know — I have to tell them myself."
-> "I just want to say — show me flights under £900, max one stopover, departing after 10am — and get that list."
+* "I'd never call — that feels really outdated."
+* "If they'd texted me two hours earlier I could have sorted it from home."
+* "I've got status with one airline and half the time the desk staff don't seem to know — I have to tell them myself."
+* "I just want to say — show me flights under £900, max one stopover, departing after 10am — and get that list."
 
 ---
 
