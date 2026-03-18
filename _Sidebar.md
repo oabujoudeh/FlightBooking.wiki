@@ -28,7 +28,3 @@
 ****Wireframes****
 - [[Initial Wireframes|Initial-Wireframes]]
 - [[Revised Wireframes|Revised-Wireframes]]
-
-****UX Test Results****
-- [[UX Test — Round 1|UX-Test-Round-1]]
-- [[UX Test — Round 2|UX-Test-Round-2]]
