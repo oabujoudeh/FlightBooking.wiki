@@ -104,6 +104,16 @@ We use a combination of:
 
 ---
 
+## CI/CD — Continuous Integration
+
+Tests are enforced automatically using **GitHub Actions**. A workflow (`.github/workflows/test.yml`) runs `./gradlew test` on every push to `main` and every pull request targeting `main`.
+
+- **Branch protection rules** are enabled on `main` so that PRs cannot be merged unless all tests pass
+- The pipeline uses Ubuntu with Java 21 (Temurin distribution)
+- This ensures no broken code reaches the main branch
+
+---
+
 ## Test Tools
 
 | Tool | Purpose |
@@ -111,5 +121,6 @@ We use a combination of:
 | Ktor Test Host | Integration testing of routes |
 | JUnit 5 | Test runner |
 | SQLite (in-memory) | Test database |
+| GitHub Actions | CI/CD — runs tests on push/PR |
 | Browser DevTools | Responsive testing, accessibility audit |
 | WAVE / axe | WCAG accessibility checking |

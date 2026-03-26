@@ -29,9 +29,13 @@ base.peb
 Provides the shared structure for all pages:
 
 - `<!DOCTYPE html>` with charset and viewport meta tags
-- Navbar with logo (`EAJO Air`) and conditional auth button:
+- **Skip-to-content link** — hidden `<a>` that becomes visible on keyboard focus, linking to `#main-content`
+- **Focus indicator styles** — global `*:focus` rule with visible blue outline for keyboard navigation
+- **`.sr-only` utility class** — for screen-reader-only content (visually hidden but accessible)
+- Navbar with `aria-label="Main navigation"` and logo with `aria-label="EAJO Air home page"`:
   - Logged in → "Profile" link
   - Not logged in → "Login" link
+- `<main id="main-content">` — landmark element for skip link target
 - `{% block title %}` — page title (defaults to "EAJO Air")
 - `{% block head %}` — optional extra `<head>` content
 - `{% block content %}` — main page content
@@ -61,7 +65,7 @@ Centred auth card on a gradient background:
 
 - Email and password fields
 - Hidden `redirect_url` field (captures referrer to redirect back after login)
-- Error message display
+- Error message display with `role="alert"` for screen reader announcement
 - Links to "Forgot password?" and "Register"
 
 ---
@@ -70,9 +74,10 @@ Centred auth card on a gradient background:
 
 Auth card layout with:
 
-- First name, middle name (optional), last name, email, password fields
-- Password requirements hint
-- Error message display
+- First name, middle name (optional), last name, email, password fields with `aria-required="true"`
+- Required field asterisks marked `aria-hidden="true"` (decorative)
+- Password input linked to hint text via `aria-describedby`
+- Error message display with `role="alert"`
 - Link to login page
 
 ---
@@ -81,9 +86,9 @@ Auth card layout with:
 
 Standalone minimal form:
 
-- Email input field
+- Email input with proper `<label>` element and `aria-required="true"`
 - Submit button to request a one-time code
-- Error message display
+- Error message display with `role="alert"`
 
 ---
 
@@ -92,9 +97,9 @@ Standalone minimal form:
 Standalone minimal form:
 
 - Pre-filled email display
-- 6-digit OTC code input
-- New password field
-- Error message display
+- 6-digit OTC code input with `<label for="otc">` and `aria-required="true"`
+- New password field with `<label for="newPassword">` and `aria-required="true"`
+- Error message display with `role="alert"`
 
 ---
 
@@ -105,9 +110,9 @@ Displays search results after a flight search:
 - **Hero section** showing the search route
 - **Direct flights** listed as horizontal cards with:
   - Departure/arrival times, airport names, terminal info
-  - Visual flight track line with dots and plane icon
+  - Visual flight track line with dots and plane icon (`aria-hidden="true"` on decorative emojis)
   - Duration, stop type badge ("Direct")
-  - Price and radio button for selection
+  - Price and radio button for selection (with `aria-label` describing the flight details)
 - **Connecting flights** (1-stop) shown separately with:
   - Both legs displayed
   - Layover duration and connecting airport
@@ -132,6 +137,8 @@ The most complex template. Two-panel layout:
   - Cabin sections colour-coded (gold = First, navy = Business, green = Economy)
   - Exit rows highlighted with gold border
   - Seat legend
+  - Each seat button has `aria-label` (e.g., "Seat 1A, economy") and `aria-disabled="true"` for occupied seats
+  - Seat map prompt uses `aria-live="polite"` to announce changes to screen readers
   - Click a seat to assign it to the active passenger
   - Occupied and already-selected seats disabled
 - **JavaScript**: manages active passenger state, seat click handling, duplicate prevention, form validation
@@ -170,11 +177,11 @@ Shows the logged-in user's bookings:
 Rendered instead of `booking.peb` when the logged-in user is an admin:
 
 - **Stats row**: total registered users
-- **Charts grid** (server-rendered PNG images):
+- **Charts grid** (server-rendered PNG images with descriptive `alt` text):
   - Bookings over time (full-width line chart)
   - Booking status breakdown (pie chart)
   - Busiest routes (bar chart)
-- **Recent bookings table** with search/filter input
+- **Recent bookings table** with search/filter input (`aria-label`, `<caption>`, `scope="col"` on headers)
 - **Recent cancellations table**
 - **Upcoming flights table**
 - **JavaScript**: client-side filtering for the bookings search bar

@@ -97,6 +97,38 @@ src/main/kotlin/com/flightbooking/
 
 ---
 
+## Accessibility Standards
+
+All templates follow these accessibility practices:
+
+- **Skip-to-content link** in `base.peb` — hidden link that becomes visible on focus, allowing keyboard users to bypass the navbar
+- **Focus indicators** — global `*:focus` style with a visible blue outline (`2px solid #005fcc`) on all interactive elements
+- **ARIA labels** — added to navigation, logo, form inputs without visible labels, seat map buttons, flight selection radio buttons, and action buttons (cancel booking, remove account, logout)
+- **`role="alert"`** on all error message containers so screen readers announce errors immediately
+- **`aria-required="true"`** on required form fields alongside the HTML `required` attribute
+- **`aria-describedby`** linking password inputs to their hint text
+- **`aria-hidden="true"`** on decorative elements (airplane emojis, required-field asterisks)
+- **`aria-live="polite"`** on dynamic content (seat map prompt updates)
+- **`aria-disabled="true"`** on occupied seat buttons
+- **Descriptive `alt` text** on all chart images (e.g., "Line chart showing bookings and revenue over time")
+- **Table accessibility** — `<caption>` elements, `scope="col"` on all table headers
+- **`.sr-only` utility class** for screen-reader-only content (visually hidden but accessible)
+- **Proper `<label>` associations** — all form inputs have labels with matching `for`/`id` attributes
+
+---
+
+## Code Quality Practices
+
+The following cleanup practices are applied across the codebase:
+
+- **No `println()` for error handling** — removed all `println()` statements from DAO and service classes; catch blocks return appropriate defaults silently
+- **Resource leak prevention** — all `PreparedStatement` and `ResultSet` objects wrapped in `.use{}` blocks
+- **No dead code** — removed unreachable code, test `main()` functions, and commented-out code
+- **No unused imports** — removed stale imports across all files
+- **No unused dependencies** — removed `password4j` from `build.gradle.kts` (project uses `jbcrypt`)
+
+---
+
 ## Linting
 
 The following tools are recommended for maintaining code quality:
