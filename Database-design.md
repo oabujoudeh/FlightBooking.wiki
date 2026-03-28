@@ -49,7 +49,7 @@ Each record represents a route operating on a **specific date**. This is the ent
 | `flight_id` | Auto-increment primary key |
 | `flight_date` | The calendar date of this flight |
 | `route_id` | The route being operated, references `routes.route_id` |
-| `departure_localtime` / `arrival_localtime` | Actual local departure and arrival times |
+| `actual_departure` / `actual_arrival` | Actual local departure and arrival times |
 | `overnight` | Whether the flight crosses midnight (`0`/`1`) |
 | `status` | Current flight status: `Scheduled`, `Delayed`, `Cancelled`, or `Completed` |
 | `award_available` | Whether this flight is available for mileage redemption (`0`/`1`) |
