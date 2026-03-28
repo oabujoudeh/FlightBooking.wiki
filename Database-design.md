@@ -1,5 +1,3 @@
-# Database design
-
 ## Overview
 
 This database powers a flight booking platform, covering airport and route management, flight scheduling, user accounts, frequent flyer programs, and booking management. It consists of **10 tables** organized into the following modules:
