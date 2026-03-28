@@ -1,6 +1,6 @@
 ## Overview
 
-This database powers the flight booking platform, covering airport and route management, flight scheduling, user accounts, frequent flyer programs, and booking management. It consists of **10 tables** organized into the following modules:
+This database is built on **SQLite** and powers the flight booking platform, covering airport and route management, flight scheduling, user accounts, frequent flyer programs, and booking management. It consists of **10 tables** organized into the following modules:
 
 ---
 
