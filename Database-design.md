@@ -27,13 +27,13 @@ Defines the **static configuration** of a flight path between two airports — s
 | Column | Description |
 |---|---|
 | `route_id` | Auto-increment primary key |
-| `flight_number` | Flight number (e.g. `CA123`) |
+| `flight_number` | Flight number (e.g. `EJ123`) |
 | `departure_airport` / `arrival_airport` | Origin/destination airports, referencing `airports.airport_id` |
 | `departure_terminal` / `arrival_terminal` | Terminal assignments at each airport |
 | `aircraft_type` | Aircraft model (e.g. `Boeing 737`) |
 | `planned_departure` | Scheduled departure time (time only, no date) |
 | `base_duration_minutes` | Expected flight duration in minutes |
-| `season` | Schedule season this route applies to (e.g. summer/winter) |
+| `season` | Schedule season this route applies to (e.g. W25/26) |
 | `price_economy` | Economy class fare (required) |
 | `price_business` | Business class fare (optional) |
 | `price_first` | First class fare (optional) |
