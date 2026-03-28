@@ -1,7 +1,7 @@
 # Week 3 (Online, Monday) 
                                                                                    
 ## Attendance
-  Omar, Edith, Ashley, Joe, Yuzheng
+  Omar, Edith, Ashley, Joe
 
   ## Overview
 
