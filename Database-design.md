@@ -8,7 +8,7 @@ This database powers the flight booking platform, covering airport and route man
 
 ### `airports` — Airport Directory
 
-Stores reference data for all airports. Each airport is uniquely identified by its **IATA code** (e.g. `LHR`, `PVG`).
+Stores reference data for all airports. Each airport is uniquely identified by its **IATA code** (e.g. `LHR`, `LBA`).
 
 | Column | Description |
 |---|---|
