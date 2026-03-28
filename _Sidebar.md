@@ -30,7 +30,7 @@
 - [[Revised Wireframes|Revised-Wireframes]]
 
 ### Database Design
-- [[DB Diagram|DB Diagram]]
+- [[Database design|Database design]]
 
 ****Design Documentation****
 - [[Design Decisions|Design-Decisions]]
