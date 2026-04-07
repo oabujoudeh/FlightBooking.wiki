@@ -18,23 +18,23 @@
 
 ## Context
 This is a peer needs-finding interview. The goal is to understand how real users currently
-experience flight booking — what works, what frustrates them, and what they wish existed.
+experience flight booking, what works, what frustrates them, and what they wish existed.
 Findings will be used to validate and refine our user stories and personas.
 
 ---
 
 ## Q1: Recent booking experience
-**Question**: "Think about the last time you booked a flight — walk me through the process from searching to getting your confirmation. What did you use?"
+**Question**: "Think about the last time you booked a flight and walk me through the process from searching to getting your confirmation. What did you use?"
 
 **Response**:
-"I booked a flight to Paris about three weeks ago. I just went straight to the airline's website on my phone, searched Leeds Bradford to Charles de Gaulle, picked the cheapest one that wasn't a stupid time, paid, and got the confirmation email. It was pretty quick honestly — maybe 10 minutes. I've done it so many times now it's kind of automatic. I always book online, I'd never call — that feels really outdated."
+"I booked a flight to Paris about three weeks ago. I just went straight to the airline's website on my phone, searched Leeds Bradford to Charles de Gaulle, picked the cheapest one that wasn't a stupid time, paid, and got the confirmation email. It was pretty quick honestly maybe 10 minutes. I've done it so many times now it's kind of automatic. I always book online, I'd never call that feels really outdated."
 
 **Observations**:
 - Booked entirely on mobile without hesitation
-- Dismisses phone booking as "outdated" — strong preference for self-service online
+- Dismisses phone booking as "outdated" strong preference for self service online
 - Described the process as routine, suggesting high booking frequency
 
-**Themes**: Online self-service, mobile-first, speed
+**Themes**: Online self-service, prefers mobile, speed
 
 ---
 
@@ -42,7 +42,7 @@ Findings will be used to validate and refine our user stories and personas.
 **Question**: "What frustrated you most about that experience? Was there anything that made you think 'this should be easier'?"
 
 **Response**:
-"The seat selection was annoying — it kept trying to charge me extra for basically every seat. And then when I tried to find a seat near the front without paying, the map was so small on my phone I couldn't really tell what I was picking. Also the filters weren't great — I wanted to sort by price but it kept defaulting back to 'recommended' every time I went back to change something."
+"The seat selection was annoying it kept trying to charge me extra for basically every seat. And then when I tried to find a seat near the front without paying, the map was so small on my phone I couldn't really tell what I was picking. Also the filters weren't great — I wanted to sort by price but it kept defaulting back to 'recommended' every time I went back to change something."
 
 **Observations**:
 - Frustrated by upselling during seat selection
