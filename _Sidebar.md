@@ -49,6 +49,7 @@
 
 ****Standards****
 - [[Coding Standards|Coding Standards]]
+- [[Accessibility Standards (WCAG)|WCAG]]
 
 ****Testing****
 - [[Test Plan|Test Plan]]
