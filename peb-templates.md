@@ -1,12 +1,12 @@
 # Pebble Templates
 
-All frontend pages are rendered server-side using [Pebble](https://pebbletemplates.io/) templates. Template files live in `src/main/resources/templates/` and use the `.peb` extension.
+All frontend pages are rendered server-side using Pebble templates. The template files live in `src/main/resources/templates/` and use the `.peb` extension.
 
 ---
 
 ## Template Hierarchy
 
-All pages extend `base.peb`, which provides the shared HTML structure:
+Every page extends `base.peb`, which holds the shared HTML structure that all pages use. The exception is the password pages, which are standalone.
 
 ```
 base.peb
@@ -20,181 +20,89 @@ base.peb
 └── adminHome.peb        (Admin dashboard)
 ```
 
-`forgotPwd.peb` and `reset-password.peb` are standalone templates (they do not extend `base.peb`).
+`forgotPwd.peb` and `reset-password.peb` do not extend `base.peb` — they are simple standalone pages.
 
 ---
 
 ## base.peb — Master Layout
 
-Provides the shared structure for all pages:
+This is the shared wrapper that every page slots into. It contains the navbar, the skip-to-content link for keyboard users, and the main landmark element that the page content goes inside. The navbar shows a Profile link if the user is logged in, or a Login link if not.
 
-- `<!DOCTYPE html>` with charset and viewport meta tags
-- **Skip-to-content link** — hidden `<a>` that becomes visible on keyboard focus, linking to `#main-content`
-- **Focus indicator styles** — global `*:focus` rule with visible blue outline for keyboard navigation
-- **`.sr-only` utility class** — for screen-reader-only content (visually hidden but accessible)
-- Navbar with `aria-label="Main navigation"` and logo with `aria-label="EAJO Air home page"`:
-  - Logged in → "Profile" link
-  - Not logged in → "Login" link
-- `<main id="main-content">` — landmark element for skip link target
-- `{% block title %}` — page title (defaults to "EAJO Air")
-- `{% block head %}` — optional extra `<head>` content
-- `{% block content %}` — main page content
+The template exposes three blocks that child pages fill in: `title` for the page title, `head` for any extra head content, and `content` for the main page body.
 
 ---
 
 ## booking.peb — Home Page
 
-The landing page and primary entry point. Contains:
-
-- **Hero section** with airline branding and tagline
-- **Booking form card** (2:1 grid with sidebar):
-  - Trip type segmented control (one-way / round trip)
-  - Passenger count fields (adults, children)
-  - Departure and destination inputs with live autocomplete from `/search-airports`
-  - Swap button (⇄) to reverse departure/destination
-  - Date pickers with minimum date constraints
-  - Search button
-- **Updates sidebar** with travel announcements
-- **JavaScript**: handles autocomplete, trip type toggle, return date visibility, date constraints, and route swap
+The landing page. Has a hero section at the top with the airline branding, then a booking form below it. The form lets users choose one-way or return, pick the number of adults and children, type in departure and destination airports (with live autocomplete), and select travel dates. There is also a swap button to flip the departure and destination around. A sidebar next to the form shows travel announcements.
 
 ---
 
 ## login.peb — Login Page
 
-Centred auth card on a gradient background:
-
-- Email and password fields
-- Hidden `redirect_url` field (captures referrer to redirect back after login)
-- Error message display with `role="alert"` for screen reader announcement
-- Links to "Forgot password?" and "Register"
+A simple centred card on a gradient background. Has email and password fields, a link to the forgot password page, and a link to register. If the login fails, an error message appears. It also captures where the user came from so it can redirect them back after they log in.
 
 ---
 
 ## register.peb — Registration Page
 
-Auth card layout with:
-
-- First name, middle name (optional), last name, email, password fields with `aria-required="true"`
-- Required field asterisks marked `aria-hidden="true"` (decorative)
-- Password input linked to hint text via `aria-describedby`
-- Error message display with `role="alert"`
-- Link to login page
+Same card layout as the login page. Has fields for first name, middle name (optional), last name, email, and password. Shows an error message if something goes wrong during registration, with a link back to login for users who already have an account.
 
 ---
 
 ## forgotPwd.peb — Forgot Password
 
-Standalone minimal form:
-
-- Email input with proper `<label>` element and `aria-required="true"`
-- Submit button to request a one-time code
-- Error message display with `role="alert"`
+A minimal standalone page with just an email input and a submit button. Submitting it sends a one-time code to the user's email address.
 
 ---
 
 ## reset-password.peb — Reset Password
 
-Standalone minimal form:
-
-- Pre-filled email display
-- 6-digit OTC code input with `<label for="otc">` and `aria-required="true"`
-- New password field with `<label for="newPassword">` and `aria-required="true"`
-- Error message display with `role="alert"`
+Another standalone page. Shows the user's email, then asks them to enter the 6-digit code they received and choose a new password.
 
 ---
 
 ## flights.peb — Flight Results
 
-Displays search results after a flight search:
-
-- **Hero section** showing the search route
-- **Direct flights** listed as horizontal cards with:
-  - Departure/arrival times, airport names, terminal info
-  - Visual flight track line with dots and plane icon (`aria-hidden="true"` on decorative emojis)
-  - Duration, stop type badge ("Direct")
-  - Price and radio button for selection (with `aria-label` describing the flight details)
-- **Connecting flights** (1-stop) shown separately with:
-  - Both legs displayed
-  - Layover duration and connecting airport
-  - Combined price
-- **Return flights** section (for round trips)
-- Form submits selected flight IDs to `/book-flights`
+Shows the results after a user searches for a flight. Direct flights appear as cards showing departure and arrival times, airport names, terminals, duration, and price. Connecting flights are shown separately with both legs visible, the layover duration, and the connecting airport. For return trips there is a second section for the return leg. The user picks a flight and submits the form to move to the booking step.
 
 ---
 
-## confirmBooking.peb — Booking Confirmation + Seat Selection
+## confirmBooking.peb — Seat Selection and Passenger Details
 
-The most complex template. Two-panel layout:
+This is the most complex template in the project. It has two panels side by side — passenger forms on the left and an interactive seat map on the right.
 
-- **Flight summary** at the top: selected outbound (and optional return) flight details with badges
-- **Left panel — Passenger forms**:
-  - One fieldset per passenger (adults first, then children)
-  - Full name, ID number, seat assignment
-  - "Select Seat" button activates the seat map for that passenger
-  - Active passenger fieldset highlighted
-- **Right panel — Interactive seat map** (sticky):
-  - Deck labels for multi-deck aircraft
-  - Cabin sections colour-coded (gold = First, navy = Business, green = Economy)
-  - Exit rows highlighted with gold border
-  - Seat legend
-  - Each seat button has `aria-label` (e.g., "Seat 1A, economy") and `aria-disabled="true"` for occupied seats
-  - Seat map prompt uses `aria-live="polite"` to announce changes to screen readers
-  - Click a seat to assign it to the active passenger
-  - Occupied and already-selected seats disabled
-- **JavaScript**: manages active passenger state, seat click handling, duplicate prevention, form validation
+The passenger forms have one section per traveller. Each person needs a full name, an ID or passport number, and a seat selected from the map. Clicking "Select Seat" activates the map for that passenger.
+
+The seat map stays fixed on screen while the forms scroll. Seats are colour coded by class and exit rows are highlighted. Occupied seats are greyed out and cannot be selected. JavaScript manages which passenger is active, handles seat clicks, prevents the same seat being picked twice, and validates the form before submission.
 
 ---
 
 ## editBooking.peb — Edit Booking
 
-Displayed when editing an existing booking from the profile page:
-
-- Booking summary (ID, date, status, email, total price)
-- Flight details for each flight in the booking
-- Editable passenger fields (name, ID number)
-- Type and seat shown as read-only
-- Save changes button
-- Cancel booking button (separate form)
-- Back to Profile link
+Shown when a user wants to change an existing booking from their profile. Displays the booking summary and flight details, and lets the user update passenger names and ID numbers. Seat and passenger type are shown but cannot be changed. There is also a button to cancel the booking entirely.
 
 ---
 
 ## profile.peb — User Profile
 
-Shows the logged-in user's bookings:
-
-- Username greeting
-- List of active booking cards, each showing:
-  - Booking ID, date, status, price
-  - Flight details (number, route, departure/arrival times, terminals, duration)
-  - "Edit Booking" link
-- Logout button
+Shows the logged-in user's bookings as a list of cards. Each card shows the booking ID, date, status, price, and the full flight details for that booking. There is an edit link on each card and a logout button at the top.
 
 ---
 
 ## adminHome.peb — Admin Dashboard
 
-Rendered instead of `booking.peb` when the logged-in user is an admin:
-
-- **Stats row**: total registered users
-- **Charts grid** (server-rendered PNG images with descriptive `alt` text):
-  - Bookings over time (full-width line chart)
-  - Booking status breakdown (pie chart)
-  - Busiest routes (bar chart)
-- **Recent bookings table** with search/filter input (`aria-label`, `<caption>`, `scope="col"` on headers)
-- **Recent cancellations table**
-- **Upcoming flights table**
-- **JavaScript**: client-side filtering for the bookings search bar
+Shown instead of the normal home page when an admin logs in. Has a stats row at the top showing total registered users, then a grid of charts — bookings over time, booking status breakdown, and busiest routes. Below that are three tables covering recent bookings, recent cancellations, and upcoming flights. The bookings table has a search bar for filtering.
 
 ---
 
 ## Template Variables
 
-Variables are passed from `Routing.kt` to templates as `Map<String, Any>`. Common variables available in all pages (via `nonNullSessionData()`):
+Variables are passed from `Routing.kt` to each template as a map. These four are available on every page:
 
 | Variable | Type | Description |
 |---|---|---|
-| `loggedIn` | Boolean | Whether user is logged in |
-| `username` | String | User's email address |
-| `message` | String | Flash message (cleared after display) |
-| `isAdmin` | Boolean | Whether user has admin privileges |
+| `loggedIn` | Boolean | Whether the user is logged in |
+| `username` | String | The user's email address |
+| `message` | String | A flash message shown once then cleared |
+| `isAdmin` | Boolean | Whether the user has admin access |
