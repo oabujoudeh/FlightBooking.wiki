@@ -6,7 +6,7 @@
 
 **Participant Pseudonym**: Participant B
 
-**Interviewer(s)**: Omar
+**Interviewer(s)**: Omar Abujoudeh
 
 **Location**: In-person
 
