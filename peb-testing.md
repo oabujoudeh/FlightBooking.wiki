@@ -1,74 +1,192 @@
-# Pebble Template Testing
+# Testing
 
-This page documents the manual and visual testing performed on the frontend templates.
-
----
-
-## Testing Approach
-
-Pebble templates are server-side rendered, so they are primarily tested through:
-
-1. **Manual browser testing** — loading each page and checking layout, data display, and interactions
-2. **Edge case testing** — testing with empty data, missing fields, and boundary values
-3. **Responsive testing** — checking layout at different viewport widths (mobile, tablet, desktop)
-4. **Cross-browser testing** — verifying in Chrome, Firefox, and Safari
+This page covers both the automated tests written in Kotlin and the manual browser testing done on the frontend templates.
 
 ---
 
-## Test Cases by Page
+## Automated Tests
+
+The automated tests live in src/test/kotlin/ and are run with Gradle. They cover the backend logic — security, routing, data access, and utility functions. There are six test files in total.
+
+### SecurityTest
+
+Tests the password hashing and validation logic in Security.kt.
+
+| Test | What it checks |
+|---|---|
+| Hash is not plain text | The hashed password is different from the original |
+| Different hash each time | The same password produces a different hash on each run (BCrypt salting) |
+| Correct password verifies | Right password matches the stored hash |
+| Wrong password fails | Incorrect password does not match |
+| Case sensitive | Lowercase version of a password does not match the uppercase original |
+| Valid password accepted | A password meeting the rules passes validation |
+| Too short rejected | Passwords under 8 characters are rejected |
+| Exactly 8 chars accepted | 8-character password is the minimum and is accepted |
+| No uppercase rejected | Password with no uppercase letter fails |
+| No lowercase rejected | Password with no lowercase letter fails |
+| No digit rejected | Password with no number fails |
+| Empty password rejected | Empty string is rejected |
+
+### OTCTest
+
+Tests the one-time code system used for password resets in OTC.kt.
+
+| Test | What it checks |
+|---|---|
+| Code is 6 digits | Generated code is always 6 characters long |
+| Code is numeric | Code only contains digits |
+| New code replaces old one | Generating a second code for the same email makes the first one invalid |
+| Correct code verifies | The code that was generated passes verification |
+| Wrong code fails | A made-up code does not pass |
+| Unknown email fails | An email with no code stored returns false |
+| Code consumed after use | A code cannot be used twice |
+| Different emails get different codes | Each email only works with its own code |
+| Cannot use another email's code | User A's code does not work for user B |
+
+### RoutingTest
+
+Tests the HTTP routes in Routing.kt using Ktor's test application.
+
+| Test | What it checks |
+|---|---|
+| Home page loads | GET / returns 200 |
+| Branding present | Home page body contains "EAJO Air" |
+| Login page loads | GET /login returns 200 |
+| Register page loads | GET /register returns 200 |
+| Forgot password page loads | GET /forgot-password returns 200 |
+| Bad login shows error | POST /login with wrong credentials stays on the login page and shows an error message |
+| Logout redirects home | GET /logout redirects to / |
+| Profile requires login | GET /profile without a session redirects to /login |
+| Confirm booking requires login | POST /confirm-booking without a session redirects to /login |
+| Cancel booking requires login | POST /cancel-booking without a session redirects to /login |
+| Edit booking requires login | GET /edit-booking without a session redirects to /login |
+| Update booking requires login | POST /update-booking without a session redirects to /login |
+| Airport search needs 2 chars | GET /search-airports?q=L returns an empty array |
+| Airport search works | GET /search-airports?q=London returns results containing London |
+| Empty flight search redirects | POST /search-flights with no params redirects back to home |
+| Admin chart blocked for non-admins | /admin/chart/bookings-over-time redirects to / |
+| Admin status chart blocked | /admin/chart/booking-status redirects to / |
+| Admin routes chart blocked | /admin/chart/busiest-routes redirects to / |
+
+### UserDAOTest
+
+Tests the user data access functions in UserDAO.kt.
+
+| Test | What it checks |
+|---|---|
+| Email exists for real user | Known email returns true |
+| Email does not exist for unknown | Made-up email returns false |
+| Case sensitivity | Lookup with different case does not crash |
+| Login with unknown email fails | Returns failure and not admin |
+| Login with empty email fails | Empty string is rejected |
+| Login with empty password fails | Empty string is rejected |
+| getUserID for real user | Returns a positive integer |
+| getUserID for unknown user | Returns -1 |
+| Bookings for invalid user ID | Returns an empty list |
+| Cancel invalid booking | Returns false, does not crash |
+| Register with duplicate email | Returns false |
+| Register with weak password | Returns false |
+
+### AdminDAOTest
+
+Tests the admin dashboard data queries in AdminDAO.kt.
+
+| Test | What it checks |
+|---|---|
+| Total users is non-negative | Count is 0 or above |
+| Bookings by date returns a list | Result is not null |
+| Bookings by date has correct keys | Each entry has date, count, and revenue |
+| Bookings by date sorted ascending | Dates go from oldest to newest |
+| Status counts returns a list | Result is not null |
+| Status counts has correct keys | Each entry has status and count |
+| Status counts are positive | Every status in the result has at least one booking |
+| Recent bookings respects limit | Asking for 5 never returns more than 5 |
+| Recent bookings has correct keys | Each entry has bookingId, bookingDate, totalPrice, status, contactEmail |
+| Recent cancellations returns a list | Result is not null |
+| Recent cancellations respects limit | Limit parameter is followed |
+| Upcoming flights returns a list | Result is not null |
+| Upcoming flights respects limit | Limit parameter is followed |
+| Upcoming flights has correct keys | Each entry has flightId, flightDate, status, flightNumber, departureCity, arrivalCity |
+| Busiest routes returns a list | Result is not null |
+| Busiest routes respects limit | Asking for top 3 never returns more than 3 |
+| Busiest routes sorted descending | Highest booking count is first |
+
+### UtilsTest
+
+Tests the helper functions in Utils.kt.
+
+| Test | What it checks |
+|---|---|
+| Hours only | 120 minutes formats as "2h" |
+| Hours and minutes | 150 minutes formats as "2h 30m" |
+| Minutes only | 45 minutes formats as "0h 45m" |
+| Zero | 0 minutes formats as "0h" |
+| One minute | 1 minute formats as "0h 1m" |
+| Long flight | 865 minutes formats as "14h 25m" |
+| flightToMap has all expected keys | Map contains all required fields for templates |
+| flightToMap values are correct | Individual fields match the source flight object |
+| flightToMap overnight flag | arrivalDayOffset is passed through correctly |
+| connectingFlightToMap has all keys | Map contains all fields for both legs plus layover and pricing |
+| connectingFlightToMap pricing | Economy prices add up correctly; null in either leg makes the combined price null |
+
+---
+
+## Manual Template Testing
+
+These tests were done by hand in the browser, checking layout, data display, and interactions on each page.
 
 ### booking.peb (Home Page)
 
 | Test | Expected | Status |
 |---|---|---|
-| Page loads without login | Booking form displayed, Login button in navbar | Pass |
-| Page loads with login | Booking form displayed, Profile button in navbar | Pass |
-| Trip type toggle | Switching to round trip shows return date; one-way hides it | Pass |
-| Airport autocomplete | Typing 2+ characters shows suggestions from `/search-airports` | Pass |
-| Swap button | Departure and destination values swap correctly | Pass |
-| Departure date minimum | Cannot select a date in the past | Pass |
-| Return date minimum | Cannot select a date before departure date | Pass |
-| Submit with missing fields | Redirects back to home (server-side null check) | Pass |
-| Admin user visits `/` | Admin dashboard shown instead of booking form | Pass |
+| Page loads without login | Booking form shown, Login in navbar | Pass |
+| Page loads with login | Booking form shown, Profile in navbar | Pass |
+| Trip type toggle | Switching to return shows return date, one-way hides it | Pass |
+| Airport autocomplete | Typing 2+ characters shows suggestions | Pass |
+| Swap button | Departure and destination values swap | Pass |
+| Departure date minimum | Cannot pick a past date | Pass |
+| Return date minimum | Cannot pick a date before departure | Pass |
+| Submit with missing fields | Redirects back to home | Pass |
+| Admin visits / | Admin dashboard shown instead | Pass |
 
 ### login.peb
 
 | Test | Expected | Status |
 |---|---|---|
-| Valid login | Redirects to profile (or referrer page) | Pass |
-| Invalid credentials | Error message "Invalid email or password" shown | Pass |
-| Redirect after login | User returns to the page they were on before clicking Login | Pass |
-| Redirect sanitisation | Login from forgot-password/reset/register redirects to /profile instead | Pass |
+| Valid login | Redirects to profile or referrer page | Pass |
+| Invalid credentials | Error message shown | Pass |
+| Redirect after login | User returns to the page they were on | Pass |
+| Redirect sanitisation | Login from reset or register pages goes to profile | Pass |
 
 ### register.peb
 
 | Test | Expected | Status |
 |---|---|---|
-| Valid registration | Redirects to login page | Pass |
-| Duplicate email | Error message "Registration failed" shown | Pass |
-| Weak password | Registration fails (password validation in UserDAO) | Pass |
+| Valid registration | Redirects to login | Pass |
+| Duplicate email | Error message shown | Pass |
+| Weak password | Registration fails | Pass |
 | Empty required fields | Registration fails gracefully | Pass |
 
 ### flights.peb
 
 | Test | Expected | Status |
 |---|---|---|
-| Direct flights found | Flight cards displayed with times, prices, radio buttons | Pass |
-| No direct flights | Connecting flights section shown with layover info | Pass |
-| No flights at all | Empty results (no crash) | Pass |
-| Round trip search | Both outbound and return sections displayed | Pass |
-| Select and book | Selected flight IDs submitted to `/book-flights` | Pass |
+| Direct flights found | Flight cards shown with times and prices | Pass |
+| No direct flights | Connecting flights section shown | Pass |
+| No flights at all | Empty results, no crash | Pass |
+| Round trip search | Outbound and return sections both shown | Pass |
+| Select and book | Selected flight IDs submitted correctly | Pass |
 
 ### confirmBooking.peb
 
 | Test | Expected | Status |
 |---|---|---|
-| Flight summary displayed | Outbound (and optional return) flight details shown | Pass |
-| Passenger forms rendered | Correct number of adult/child fieldsets | Pass |
-| Seat map loads | All cabins and decks rendered with correct colours | Pass |
-| Select seat | Clicking available seat assigns it to active passenger | Pass |
-| Occupied seat | Cannot select occupied seats (disabled) | Pass |
-| Duplicate seat prevention | Cannot assign same seat to multiple passengers | Pass |
+| Flight summary shown | Outbound and optional return details displayed | Pass |
+| Passenger forms rendered | Correct number of adult and child sections | Pass |
+| Seat map loads | All cabins rendered with correct colours | Pass |
+| Select a seat | Clicking a seat assigns it to the active passenger | Pass |
+| Occupied seat | Cannot select occupied seats | Pass |
+| Duplicate seat prevention | Cannot assign the same seat to two passengers | Pass |
 | Submit booking | Creates booking and redirects to profile | Pass |
 | Not logged in | Redirects to login | Pass |
 
@@ -76,9 +194,9 @@ Pebble templates are server-side rendered, so they are primarily tested through:
 
 | Test | Expected | Status |
 |---|---|---|
-| Bookings displayed | All active bookings shown with flight details | Pass |
-| No bookings | Empty list (no crash) | Pass |
-| Edit booking link | Navigates to edit page for that booking | Pass |
+| Bookings shown | All active bookings listed with flight details | Pass |
+| No bookings | Empty list, no crash | Pass |
+| Edit booking link | Goes to the edit page for that booking | Pass |
 | Not logged in | Redirects to login | Pass |
 
 ### editBooking.peb
@@ -94,17 +212,17 @@ Pebble templates are server-side rendered, so they are primarily tested through:
 
 | Test | Expected | Status |
 |---|---|---|
-| Charts render | All three chart images load from `/admin/chart/*` endpoints | Pass |
-| Total users displayed | Correct count shown | Pass |
+| Charts render | All three chart images load | Pass |
+| Total users shown | Correct count displayed | Pass |
 | Recent bookings table | Bookings listed with correct data | Pass |
-| Search/filter bar | Typing filters table rows client-side | Pass |
+| Search bar filters table | Typing filters rows client-side | Pass |
 | Cancellations table | Only cancelled bookings shown | Pass |
 | Upcoming flights table | Future flights listed in date order | Pass |
-| Non-admin access | `/admin/chart/*` routes redirect to `/` | Pass |
+| Non-admin access blocked | Admin chart routes redirect to / | Pass |
 
 ---
 
-## Responsive Breakpoints Tested
+## Responsive Testing
 
 | Width | Layout |
 |---|---|
