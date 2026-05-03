@@ -1,10 +1,10 @@
 # Initial Wireframes
 
-These wireframes were produced during Week 1 to establish the core page structure and user flow before development began. They were sketched collaboratively during the first team meeting and refined individually before being reviewed as a group.
+These wireframes were produced during Week 1 to create the basic page structure and user flow before development began. They were sketched collaboratively during the first team meeting and then refined individually before being reviewed as a group and checked against WCAG standards.
 
 ---
 
-## Page Flow (Site Map)
+## Page Flow Chart
 
 ```
 Landing / Home (booking.peb)
@@ -29,15 +29,14 @@ Landing / Home (booking.peb)
 The landing page was designed as the primary entry point. The initial wireframe included:
 
 - A **hero section** with the airline name and a tagline
-- A **booking form card** overlapping the hero, containing:
-  - Trip type toggle (one-way / round trip)
-  - Departure and destination fields with autocomplete
+- A **Form Area** overlapping the hero, containing:
+  - Trip type (one-way , round trip)
+  - Departure and destination fields 
   - Date pickers for departure and optional return
   - Adult and child passenger count
   - Search button
-- A **sidebar card** for flight updates / announcements
+- A **sidebar card** for flight updates / announcements / Results
 
-The layout uses a 2:1 grid (booking form : sidebar) which collapses to a single column on mobile.
 
 ---
 
@@ -48,24 +47,9 @@ These were designed as simple centred auth cards on a neutral gradient backgroun
 - **Login**: Email, password, submit button, links to register and forgot password
 - **Register**: First name, middle name (optional), last name, email, password with validation hints
 - **Forgot Password**: Email field, sends a one-time code
-- **Reset Password**: Email (pre-filled), OTC code, new password
+- **Reset Password**: Email, OTC code, new password
 
 All auth pages share the same card layout with consistent field styling.
-
----
-
-## Flight Results Page
-
-The initial wireframe showed flight results as horizontal cards, each displaying:
-
-- Departure and arrival times (large, bold)
-- Airport names and terminal info
-- A visual flight track line connecting departure to arrival
-- Duration and stop type (Direct / 1 Stop)
-- Price on the right
-- A radio button to select the flight
-
-For round trips, outbound and return flights are shown in separate sections. A "Book Selected Flights" button appears at the bottom.
 
 ---
 
@@ -98,7 +82,3 @@ The profile page wireframe showed:
 - Cancelled bookings filtered out from the main view
 
 ---
-
-## Admin Dashboard
-
-The admin page was not part of the initial wireframes. It was added in a later sprint after the James Bailey (Flight Operations Analyst) persona was prioritised. See [[Revised Wireframes|Revised-Wireframes]] for the admin dashboard design.
