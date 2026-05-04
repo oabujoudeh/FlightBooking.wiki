@@ -70,16 +70,10 @@ This page tracks the results of testing performed throughout the project.
 All automated tests are run via ./gradlew test and enforced through a GitHub Actions CI/CD pipeline on every push and pull request to main.
 
 ### Test Suite Summary
+<img width="1296" height="839" alt="Screenshot 2026-05-04 at 21 53 18" src="https://github.com/user-attachments/assets/2143469d-05e1-4351-a773-c769c71a82c7" />
 
-| Test File | Tests | Status |
-|---|---|---|
-| RoutingTest.kt | 18 | All Pass |
-| SecurityTest.kt | 12 | All Pass |
-| OTCTest.kt | 9 | All Pass |
-| UtilsTest.kt | 11 | All Pass |
-| AdminDAOTest.kt | 17 | All Pass |
-| UserDAOTest.kt | 12 | All Pass |
-| Total | 79 | All Pass |
+---
+
 
 ### RoutingTest — 18 tests
 <img width="1168" height="890" alt="Screenshot 2026-05-04 at 22 07 41" src="https://github.com/user-attachments/assets/20a7313a-91ac-42db-9410-f72278934d97" />
