@@ -1,6 +1,6 @@
 # Test Plan
 
-This page outlines the testing strategy for the FlightBooking project.
+This outlines the testing strategy for the project.
 
 ---
 
@@ -8,10 +8,10 @@ This page outlines the testing strategy for the FlightBooking project.
 
 We use a combination of:
 
-1. **Unit tests** — testing individual DAO functions and utility methods in isolation
-2. **Integration tests** — testing routes with the Ktor test framework to verify end-to-end behaviour
-3. **Manual testing** — browser-based testing for UI, layout, and user flows
-4. **Security testing** — verifying input validation, authentication, and authorisation
+1. Unit tests — testing individual DAO functions and utility methods in isolation
+2. Integration tests — testing routes with the Ktor test framework to verify end-to-end behaviour
+3. Manual testing — browser-based testing for UI, layout, and user flows
+4. Security testing — verifying input validation, authentication, and authorisation
 
 ---
 
@@ -21,19 +21,19 @@ We use a combination of:
 
 | DAO | Functions to Test | Priority |
 |---|---|---|
-| **UserDAO** | `emailExists`, `register`, `loginUser`, `resetPassword`, `confirmResetPassword`, `getUserID`, `getBookings`, `cancelBooking`, `createBooking` | High |
-| **FlightDAO** | `searchFlights`, `searchConnectingFlights`, `getFlightOverview` | High |
-| **SeatDAO** | `getOrGenerateSeats` (generation + retrieval) | Medium |
-| **AirportDAO** | `searchAirport`, `getLabel` | Medium |
-| **AdminDAO** | `getTotalUsers`, `getAllBookingsGroupedByDate`, `getBookingStatusCounts`, `getRecentBookings`, `getRecentCancellations`, `getUpcomingFlights`, `getBusiestRoutes` | Medium |
+| UserDAO | emailExists, register, loginUser, resetPassword, confirmResetPassword, getUserID, getBookings, cancelBooking, createBooking | High |
+| FlightDAO | getAvailableFlights, searchFlights, searchConnectingFlights, getFlightOverview | High |
+| SeatDAO | getOrGenerateSeats (generation and retrieval) | Medium |
+| AirportDAO | searchAirport, getLabel | Medium |
+| AdminDAO | getTotalUsers, getAllBookingsGroupedByDate, getBookingStatusCounts, getRecentBookings, getRecentCancellations, getUpcomingFlights, getBusiestRoutes | Medium |
 
 ### Utility Functions
 
 | Module | Functions | Priority |
 |---|---|---|
-| **Security** | `hashPassword`, `verifyPassword`, `isPasswordValid` | High |
-| **OTC** | `generateAndSave`, `verify` (including expiry) | High |
-| **Utils** | `formatDuration`, `flightToMap`, `connectingFlightToMap` | Low |
+| Security | hashPassword, verifyPassword, isPasswordValid | High |
+| OTC | generateAndSave, verify (including expiry) | High |
+| Utils | formatDuration, flightToMap, connectingFlightToMap | Low |
 
 ---
 
@@ -43,14 +43,14 @@ We use a combination of:
 
 | Route | Test Cases |
 |---|---|
-| `GET /` | Returns booking page for regular users; admin dashboard for admins |
-| `POST /login` | Valid login sets session; invalid shows error; redirect works |
-| `POST /register` | Valid registration succeeds; duplicate email fails; weak password fails |
-| `POST /search-flights` | Returns flights for valid route; empty for invalid; connecting flights when no direct |
-| `GET /search-airports` | Returns matches for valid query; empty for short query |
-| `POST /confirm-booking` | Requires login; creates booking with correct data |
-| `POST /cancel-booking` | Requires login; only cancels user's own bookings |
-| `GET /admin/chart/*` | Requires admin; returns PNG content type; non-admin redirected |
+| GET / | Returns booking page for regular users; admin dashboard for admins |
+| POST /login | Valid login sets session; invalid shows error; redirect works |
+| POST /register | Valid registration succeeds; duplicate email fails; weak password fails |
+| POST /search-flights | Returns flights for valid route; empty for invalid; connecting flights when no direct |
+| GET /search-airports | Returns matches for valid query; empty for short query |
+| POST /confirm-booking | Requires login; creates booking with correct data |
+| POST /cancel-booking | Requires login; only cancels the user's own bookings |
+| GET /admin/chart/* | Requires admin; returns PNG content type; non-admin is redirected |
 
 ---
 
@@ -58,13 +58,13 @@ We use a combination of:
 
 | Category | Test | Expected |
 |---|---|---|
-| SQL Injection | Pass SQL in search fields | Parameterised queries prevent injection |
-| XSS | Submit `<script>` tags in form fields | Pebble auto-escapes output |
-| Auth bypass | Access `/profile` without login | Redirects to `/login` |
-| Admin bypass | Access `/admin/chart/*` without admin flag | Redirects to `/` |
-| Booking ownership | Cancel another user's booking | Fails (user_id check) |
-| Password storage | Check database for plain text passwords | Only bcrypt hashes stored |
-| Session expiry | Wait >1 hour and access protected route | Session expired, redirects to login |
+| SQL injection | Pass SQL in search fields | Parameterised queries prevent injection |
+| XSS | Submit script tags in form fields | Pebble auto-escapes output |
+| Auth bypass | Access /profile without login | Redirects to /login |
+| Admin bypass | Access /admin/chart/* without admin account | Redirects to / |
+| Booking ownership | Cancel another user's booking | Fails due to user_id check |
+| Password storage | Check database for plain text passwords | Only BCrypt hashes stored |
+| Session expiry | Wait over 1 hour and access a protected route | Session expired, redirects to login |
 
 ---
 
@@ -84,18 +84,18 @@ We use a combination of:
 - [ ] Register a new account
 - [ ] Login with valid credentials
 - [ ] Login with invalid credentials (error shown)
-- [ ] Forgot password → receive OTC → reset password
+- [ ] Forgot password, receive OTC, reset password
 - [ ] Logout clears session
 
 ### Admin Flow
-- [ ] Login as admin → see admin dashboard
+- [ ] Login as admin and see the admin dashboard
 - [ ] All three charts render correctly
-- [ ] Recent bookings table populated
+- [ ] Recent bookings table is populated
 - [ ] Search bar filters bookings
-- [ ] Cancellations table shows only cancelled
+- [ ] Cancellations table shows only cancelled bookings
 - [ ] Upcoming flights table shows future flights
 
-### Responsive / Accessibility
+### Responsive and Accessibility
 - [ ] All pages usable at 375px width (mobile)
 - [ ] All pages usable at 768px width (tablet)
 - [ ] Tab navigation works on all forms
@@ -106,11 +106,9 @@ We use a combination of:
 
 ## CI/CD — Continuous Integration
 
-Tests are enforced automatically using **GitHub Actions**. A workflow (`.github/workflows/test.yml`) runs `./gradlew test` on every push to `main` and every pull request targeting `main`.
+Tests run automatically using GitHub Actions. The workflow at .github/workflows/test.yml runs ./gradlew test on every push to main and every pull request targeting main.
 
-- **Branch protection rules** are enabled on `main` so that PRs cannot be merged unless all tests pass
-- The pipeline uses Ubuntu with Java 21 (Temurin distribution)
-- This ensures no broken code reaches the main branch
+The pipeline uses Ubuntu with Java 21 (Temurin distribution). This means no broken code can reach the main branch without tests passing first.
 
 ---
 
@@ -118,9 +116,8 @@ Tests are enforced automatically using **GitHub Actions**. A workflow (`.github/
 
 | Tool | Purpose |
 |---|---|
-| Ktor Test Host | Integration testing of routes |
-| JUnit 5 | Test runner |
-| SQLite (in-memory) | Test database |
-| GitHub Actions | CI/CD — runs tests on push/PR |
-| Browser DevTools | Responsive testing, accessibility audit |
+| Kotlin Test (kotlin.test) | Test runner and assertions |
+| Ktor Test Host | Integration testing of routes without starting a real server |
+| GitHub Actions | Runs tests automatically on push and pull request |
+| Browser DevTools | Responsive testing |
 | WAVE / axe | WCAG accessibility checking |
