@@ -6,19 +6,14 @@ These wireframes document design changes made after the initial wireframes were 
 
 ## Key Changes from Initial Wireframes
 
-### 1. Flight Selection — Radio Buttons Replace Links
 
-**What changed:** The initial flight results page used individual "Select" links for each flight. This was replaced with radio buttons and a single "Book Selected Flights" submit button.
-
-**Why:** During Week 3 planning, the team identified that the link-based approach made it difficult to select both an outbound and return flight before proceeding. Radio buttons allow the user to review both choices before committing. This also aligns with **David O'Brien's** (family traveller) need to carefully compare options before booking for multiple passengers.
-
-### 2. Seat Map — Interactive Click-to-Select
+### 1. Seat Map — Interactive Click-to-Select
 
 **What changed:** The seat selection was initially a dropdown per passenger. It was revised to a full interactive seat map with click-to-assign behaviour.
 
 **Why:** Feedback from **Participant A (Maddie)** highlighted that seat maps on other booking sites were confusing, especially on mobile. Our revised design uses colour-coded seats by cabin class, a sticky seat map panel, and a clear "Select Seat" button per passenger that activates the map. This directly addresses the pain point of families being unable to easily select adjacent seats (David O'Brien persona, User Story #2).
 
-### 3. Autocomplete for Airport Search
+### 2. Autocomplete for Airport Search
 
 **What changed:** Departure and destination inputs were changed from plain text fields to autocomplete fields that query the `/search-airports` endpoint.
 
