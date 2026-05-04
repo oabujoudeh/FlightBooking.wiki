@@ -102,9 +102,9 @@ data class Flight(
     departureDate, departureTime, arrivalTime,
     arrivalDayOffset,   // 0 = same day, 1 = next day
     durationMinutes,
-    priceEconomy,       // nullable Double
-    priceBusiness,      // nullable Double
-    priceFirst          // nullable Double
+    priceEconomy,      
+    priceBusiness,      
+    priceFirst         
 )
 ```
 
@@ -171,11 +171,11 @@ Represents a registered user account.
 
 ```kotlin
 data class User(
-    userId,       // nullable, assigned by DB on insert
+    userId,      
     firstName, middleName, lastName,
     email,
     passwordHash,
-    createdAt     // nullable
+    createdAt   
 )
 ```
 
