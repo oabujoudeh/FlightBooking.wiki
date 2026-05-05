@@ -19,13 +19,13 @@ These wireframes document design changes made after the initial wireframes were 
 
 **Why:** Typing full airport names or IATA codes is error-prone. The autocomplete shows both city-level options ("London — all airports") and specific airports ("London — Heathrow (LHR)"), reducing friction. This supports **Marcus Chen's** (business traveller) need for fast, frictionless booking.
 
-### 4. Swap Button for Departure/Destination
+### 3. Swap Button for Departure/Destination
 
 **What changed:** A ⇄ swap button was added between departure and destination fields.
 
 **Why:** A small quality-of-life feature for return trip bookings. Observed as a common pattern in competitor sites during UX research.
 
-### 5. Connecting Flights Support
+### 4. Connecting Flights Support
 
 **What changed:** When no direct flights exist, the system now searches for connecting flights and displays them with layover information.
 
