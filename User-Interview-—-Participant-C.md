@@ -30,12 +30,10 @@ Findings will be used to validate and refine our user stories and personas.
 "I booked through the Cathay Pacific official website, selects the flights and specific dates. Because it was a connecting flight, I got a discount during the booking, a full-fare Premium Economy ticket was available at half price."
 
 **Observations**:
-- 
-- 
-- 
-- 
+- Chose the airline's official website over third-party OTAs, suggesting a preference for direct booking when fare advantages are present
+- The connecting itinerary was the specific trigger for going direct, the discount was only accessible through the official channel
 
-**Themes**: 
+**Themes**: Direct airline preference for fare optimization, connecting flight complexity, price-driven platform choice
 
 ---
 
@@ -46,12 +44,11 @@ Findings will be used to validate and refine our user stories and personas.
 "I had 20,000 miles and wanted to use them to offset part of the cost, but during the payment stage I simply couldn't find where to apply miles as a payment method."
 
 **Observations**:
-- 
-- 
-- 
-- 
+- User had clear intent to use miles but was blocked by poor information architecture, the redemption option was either hidden or absent at the payment stage
+- Frustration was not about the miles program itself but about interface discoverability
+- This represents a missed conversion moment for the airline: the user was willing to spend loyalty currency but the UI failed to facilitate it
 
-**Themes**: 
+**Themes**: Loyalty redemption friction, payment stage UX failure, discoverability as a core pain point
 
 ---
 
@@ -62,12 +59,11 @@ Findings will be used to validate and refine our user stories and personas.
 "Last year I was trying to use miles to book an ANA flight, but within my target dates I couldn't find any information about that flight at all. Fortunately, five days before departure, the flight finally showed up on the website."
 
 **Observations**:
-- 
-- 
-- 
-- 
+- The flight existed operationally but was not surfaced in the award booking interface within the user's search window, a transparency failure, not an availability failure
+- User adopted a passive workaround (checking back repeatedly) rather than contacting support, suggesting low confidence that human assistance would resolve the issue
+- The 5-days-before resolution created unnecessary anxiety and constrained the user's planning flexibility
 
-**Themes**: 
+**Themes**: Award inventory visibility gap, passive workaround behavior, last-minute resolution anxiety
 
 ---
 
@@ -78,12 +74,11 @@ Findings will be used to validate and refine our user stories and personas.
 "I once booked a 9am flight but overslept and didn't wake up until 8:30am. Luckily, the airline had sent a text message that morning saying the flight was delayed until 10:30am, I was so relieved I hadn't missed it."
 
 **Observations**:
-- 
-- 
-- 
-- 
+- The proactive delay notification via SMS functioned as an accidental safety net, the user benefited from it without having sought it out
+- Positive experience was entirely dependent on the airline's outbound communication, not on any action the user took
+- This highlights how much emotional weight a single well-timed notification can carry, it converted a near-disaster into relief
 
-**Themes**: 
+**Themes**: Proactive notification as trust-builder, passive reliance on airline communication, emotional stakes of real-time updates
 
 ---
 
@@ -94,12 +89,11 @@ Findings will be used to validate and refine our user stories and personas.
 "The day before boarding, the airline sends an online check-in email to your inbox, where you can choose your seat and find all the information you need."
 
 **Observations**:
-- 
-- 
-- 
-- 
+- The check-in email is treated as the single authoritative source for pre-airport information: terminal, seat, and logistics all consolidated there
+- User expressed no confusion, suggesting the email format met expectations for this particular airline
+- Reliance on a single touchpoint (email) creates vulnerability, if that email is missed or goes to spam, the user has no fallback navigation strategy
 
-**Themes**: 
+**Themes**: Email as primary information hub, single-channel dependency, pre-departure communication effectiveness
 
 ---
 
@@ -110,12 +104,11 @@ Findings will be used to validate and refine our user stories and personas.
 "On wide-body aircraft, it's best to find seats side by side. So far there haven't been any awkward situations. Last month I booked flights to Bangkok with a connection in Hong Kong with seat layouts of 1-2-1 and 2-2-2, we basically just chose positions where the two of us could sit together."
 
 **Observations**:
-- 
-- 
-- 
-- 
+- User demonstrated above-average spatial literacy around aircraft cabin layouts (1-2-1 vs 2-2-2), actively using this knowledge to secure adjacent seats
+- No friction was reported, but this fluency is not universal, the smooth experience depended on the user already knowing what seat configurations to look for
+- Group booking complexity was managed through personal expertise rather than platform guidance
 
-**Themes**: 
+**Themes**: Cabin layout literacy as a self-service skill, group seating dependency on user knowledge, platform leaving expertise gaps unfilled
 
 ---
 
@@ -123,15 +116,14 @@ Findings will be used to validate and refine our user stories and personas.
 **Question**: "How much do you trust flight booking websites with your personal and payment details? Has anything ever made you hesitant to complete a booking?"
 
 **Response**:
-"Not really — domestic platforms and airline official websites are both trustworthy in my experience."
+"Not really, domestic platforms and airline official websites are both trustworthy in my experience."
 
 **Observations**:
-- 
-- 
-- 
-- 
+- Trust is largely unconditional within familiar platform categories, no specific security features or signals were cited as trust-builders
+- The user distinguishes implicitly between trusted channel types (official airline sites, domestic platforms) and presumably less-trusted ones, though no negative examples were offered
+- Absence of hesitation may reflect habituation rather than informed trust, the user has not encountered a breach or incident that would prompt re-evaluation
 
-**Themes**: 
+**Themes**: Category-based platform trust, habituation over informed security awareness, low payment anxiety in familiar contexts
 
 ---
 
@@ -142,12 +134,11 @@ Findings will be used to validate and refine our user stories and personas.
 "I'd call out Air Canada's website specifically: every time I refresh the page, I have to log in all over again, and it requires phone verification each time too."
 
 **Observations**:
-- 
-- 
-- 
-- 
+- The pain point is specific and technical: session persistence failure combined with a high-friction MFA step creates a disproportionate authentication burden
+- The user remembered this experience strongly enough to name the airline unprompted: negative authentication UX has lasting brand impact
+- This is a fixable engineering issue that is costing the airline goodwill; the frustration is not with security itself but with unnecessary repetition of a secure step
 
-**Themes**: 
+**Themes**: Session management as UX failure, MFA friction vs. perceived security benefit, authentication experience as brand touchpoint
 
 ---
 
