@@ -146,7 +146,7 @@ This is a peer needs-finding interview. The responses to this interview were tra
 | Question | Answer |
 |---|---|
 | Do you typically book on mobile or desktop? | Both, whichever is more convenient at the moment |
-| Do you use loyalty/frequent flyer programmes? | Yes, frequently browse for mileage tickets |
+| Do you use loyalty/frequent flyer programmes? | Yes, frequently browse for award tickets |
 | Do you travel with children or people who need accessibility support? | No |
 | Do you use filters when searching — price, time, stopovers? | Yes, mainly price |
 | Do you prefer email, SMS, or app notifications for flight updates? | Prefers email |
