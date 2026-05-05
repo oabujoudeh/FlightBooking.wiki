@@ -156,35 +156,36 @@ This is a peer needs-finding interview. The responses to this interview were tra
 ## Summary
 
 ### Top pain points identified
-1. Seat map gives no guidance for keeping a family together — adjacency is invisible and selecting seats is stressful
-2. Hidden fees revealed at checkout undermine trust and nearly caused booking abandonment
-3. No proactive notification when flight is delayed — found out by chance, not by the airline
+1. Mileage redemption entry is invisible at the payment stage, user had clear intent to redeem but could not find where to do so
+2. Award inventory is not transparently surfaced, an ANA flight existed but was hidden from search results until five days before departure, forcing repeated manual checking
+3. Airline official websites have poor session management, re-authentication on every page refresh adds unnecessary friction and damages brand perception
 
 ### Needs
-- Family-aware seat selection UX — surface available adjacent blocks rather than requiring manual spatial reasoning
-- Full price transparency before payment step — no fee surprises at checkout
-- App push notification for flight status changes — timely enough to act on
-- Terminal and baggage reclaim information embedded in the booking confirmation
-- Flexible date price overview — cheapest day within a holiday window
+- Visible, prominent miles redemption option at the payment stage
+- Real-time award seat inventory transparency: if a flight exists, it should appear in search results within a reasonable booking window
+- Persistent login sessions on airline websites, especially for users managing multi-passenger or multi-leg itineraries
+- Proactive flight status SMS or push notification, the user benefited from one by chance, but should be able to rely on it by design
+- Pre-departure email as a consolidated information hub: terminal, check-in location, and baggage reclaim all in one place, which this user already expects and relies on
 
 ### Quotes worth keeping
-> "It felt sneaky."
-> "Just have a mode where you say 'I have two kids under ten' and it shows you which blocks of seats are available."
-> "I want to know exactly what I'm spending before I put my card in."
-> "I've learned to screenshot the map before I confirm because I don't fully trust myself to get it right."
+> "I had 20,000 miles and just couldn't find where to use them."
+> "The flight was there, it just didn't show up until five days before."
+> "Every time I refresh the page I have to log in all over again, and it asks for phone verification too."
+> "I was so relieved I hadn't missed it."
+> "We just looked for seats where the two of us could sit together."
 
 ---
 
 ## Job Story Ideas
 
-- "When I am booking flights for my family, I want the seat map to highlight available groups of adjacent seats rather than requiring me to count rows, so I can guarantee my youngest is sitting next to me without guessing."
-- "When I am completing a booking, I want to see the full total cost — including all fees — before I enter my payment details, so I am not caught off guard at checkout."
-- "When my return flight is delayed, I want a notification sent immediately to my phone, so I can adjust our plans from the hotel rather than arriving at the airport only to wait."
+- "When I am paying for a flight on an airline's official website, I want a clearly labelled option to apply my miles at checkout, so I can use the loyalty currency I have already earned without having to hunt for a hidden entry point."
+- "When I am searching for award flights within a target date range, I want available flights to appear in search results well in advance of departure, so I can plan and book with confidence rather than repeatedly checking the website and hoping the flight surfaces."
+- "When my flight is delayed, I want an SMS or push notification sent to me proactively, so I can adjust my morning plans rather than relying on a lucky coincidence to avoid missing my flight."
 
 ---
 
 ## Actions / Follow-ups
 | Action | Owner | By When |
 |---|---|---|
-| Sarah's seat map feedback directly validates the family seating user story — use as evidence in demo narrative | | |
-| Price transparency concern echoed by all three participants — elevate to must-have in MoSCoW | | |
+|  | | |
+|  | | |
