@@ -1,5 +1,5 @@
 # User Interview — Flight Booking System
-## Participant C — Iglofi-Majipango the Susquatch
+## Participant C — "Iglofi-Majipango the Susquatch"
 
 ## Meeting Details
 **Date**: 20/02/2026
@@ -17,9 +17,7 @@
 ---
 
 ## Context
-This is a peer needs-finding interview. The goal is to understand how real users currently
-experience flight booking — what works, what frustrates them, and what they wish existed.
-Findings will be used to validate and refine our user stories and personas.
+This is a peer needs-finding interview. The responses to this interview were translated from Chinese. The goal is to understand how real users currently experience flight booking — what works, what frustrates them, and what they wish existed. Findings will be used to validate and refine our user stories and personas.
 
 ---
 
