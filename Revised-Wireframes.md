@@ -107,12 +107,13 @@ The colour scheme was chosen to convey trust, professionalism, and a premium fee
 
 ### Regular User Flow
 
-1. **Home** (`/`) — hero + booking form. User searches for flights.
-2. **Flight Results** (`/search-flights`) — list of matching flights with radio selection. User picks outbound (and optionally return) flight.
+1. **Home** (`/`) — hero + booking form. User searches for flights. User picks outbound (and optionally return) flight.
+2. **Flight Results** (`/search-flights`) — list of matching flights.
 3. **Confirm Booking** (`/book-flights`) — flight summary + passenger details + interactive seat map. User fills in passenger info, selects seats, and submits.
-4. **Profile** (`/profile`) — shows all active bookings. User can edit passenger details or cancel bookings.
-5. **Edit Booking** (`/edit-booking?id=X`) — modify passenger names, IDs, and seat assignments for an existing booking.
-
+4. **Payment** (`/payment`) - User fills in card details and pays.
+5. **Payment-Success** (`/payment-success`) - User sees payment confirmation and can go to profile to see booking.
+6. **Profile** (`/profile`) — shows all active bookings and loyalty points ( Air Miles). User can either go to edit booking, return to homepage, or logout.
+7. **Edit Booking** (`/edit-booking?id=X`) — User can view full reservation details and cancel the booking.
 ### Auth Flow
 
 1. **Login** (`/login`) — email + password. Redirects back to the referring page on success.
