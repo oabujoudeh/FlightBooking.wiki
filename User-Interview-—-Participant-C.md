@@ -27,7 +27,7 @@ Findings will be used to validate and refine our user stories and personas.
 **Question**: "Think about the last time you booked a flight — walk me through the process from searching to getting your confirmation. What did you use?"
 
 **Response**:
-"I booked through the Cathay Pacific official website, selects the flights and specific dates. Because it was a connecting flight, I got a discount during the booking - a full-fare Premium Economy ticket was available at half price."
+"I booked through the Cathay Pacific official website, selects the flights and specific dates. Because it was a connecting flight, I got a discount during the booking, a full-fare Premium Economy ticket was available at half price."
 
 **Observations**:
 - 
@@ -156,11 +156,11 @@ Findings will be used to validate and refine our user stories and personas.
 
 | Question | Answer |
 |---|---|
-| Do you typically book on mobile or desktop? | Desktop — mobile is too fiddly for multi-passenger bookings |
-| Do you use loyalty/frequent flyer programmes? | No — flies once or twice a year, not often enough |
-| Do you travel with children or people who need accessibility support? | Yes — two children (ages 6 and 9), youngest must be seated with a parent |
-| Do you use filters when searching — price, time, stopovers? | Yes — departure time and price cap, avoids early mornings and multiple stopovers |
-| Do you prefer email, SMS, or app notifications for flight updates? | App notification — checks her phone more than email; doesn't like texts from unknown numbers |
+| Do you typically book on mobile or desktop? | Both, whichever is more convenient at the moment |
+| Do you use loyalty/frequent flyer programmes? | Yes, frequently browse for mileage tickets |
+| Do you travel with children or people who need accessibility support? | No |
+| Do you use filters when searching — price, time, stopovers? | Yes, mainly price |
+| Do you prefer email, SMS, or app notifications for flight updates? | Prefers email |
 
 ---
 
