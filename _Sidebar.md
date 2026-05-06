@@ -1,4 +1,4 @@
-# EJO Air — FlightBooking Wiki
+# EAJO Air — FlightBooking Wiki
 - [[Home]]
 
 ## Meeting Notes
