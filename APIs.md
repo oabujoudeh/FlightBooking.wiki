@@ -19,6 +19,10 @@ Requires a minimum of 2 characters in the query. Results match against city name
 ]
 ```
 
+### GET /admin/flights-fragment
+
+Admin-only JSON endpoint used to refresh the flight tracker table without a full page reload. Accepts optional flightDate and flightNumber query parameters for filtering. Returns flight data for the given date alongside the previous and next dates that have flights.
+
 ### Admin Chart Endpoints
 
 These serve PNG images and require admin authentication. Non-admin requests are redirected to /.
@@ -39,6 +43,7 @@ All database access is handled through singleton DAO objects in src/main/kotlin/
 
 | Method | Returns | Description |
 |---|---|---|
+| getUserDetails(userId) | User? | Get a full User object by ID |
 | emailExists(email) | Boolean | Check if an email address is already registered |
 | register(user, ...) | Boolean | Register a new user — validates password rules and checks for duplicate emails |
 | loginUser(email, password) | LoginResult | Verify credentials against the users and admins tables, returns success and isAdmin |
@@ -49,7 +54,15 @@ All database access is handled through singleton DAO objects in src/main/kotlin/
 | getBookingById(bookingId, userID) | Map? | Get a single booking with its flights and passengers, scoped to the user |
 | cancelBooking(bookingId, userID) | Boolean | Set a booking's status to cancelled |
 | updateBookingPassengers(bookingId, userID, passengers) | Boolean | Replace the passenger details on a booking |
-| createBooking(userID, email, flightIds, totalPrice, passengers) | Boolean | Create a booking with flights, passengers, and seat assignments |
+| createBooking(userID, email, flightIds, totalPrice, passengers, contactEmail, contactPhone, tripType) | Boolean | Create a booking with flights, passengers, and seat assignments |
+| getLoyaltyPoints(userID) | Int | Get the loyalty miles balance for a user |
+| getBookingForReschedule(bookingId) | Map? | Get the booking details needed to start a reschedule — origin, destination, price, passenger count, cabin |
+| executeReschedule(bookingId, newFlightIds, newTotalPrice, passengerSeatSelections) | Boolean | Replace the flights and seats on a booking and update the total price |
+| getPassengerIdsByBooking(bookingId) | List\<Int\> | Get the passenger IDs for a booking |
+| getFlightIdsForBooking(bookingId) | List\<Int\> | Get the flight IDs linked to a booking |
+| getPassengersForBooking(bookingId) | List\<Map\> | Get full passenger details for a booking |
+| updateUserEmail(userId, newEmail) | Boolean | Update a user's email address |
+| insertChangeRequest(userId, changeTo, type) | Boolean | Submit a passenger info change request for admin review |
 
 ### FlightDAO
 
@@ -78,12 +91,29 @@ All database access is handled through singleton DAO objects in src/main/kotlin/
 | Method | Returns | Description |
 |---|---|---|
 | getTotalUsers() | Int | Count of all registered users |
-| getAllBookingsGroupedByDate() | List\<Map\> | Booking count and revenue grouped by date, sorted oldest to newest |
+| getAllBookingsGroupedByDate(filterSeason) | List\<Map\> | Booking count and revenue grouped by date, sorted oldest to newest |
 | getBookingStatusCounts() | List\<Map\> | Count of bookings per status |
 | getRecentBookings(limit) | List\<Map\> | Latest bookings, default limit 20 |
 | getRecentCancellations(limit) | List\<Map\> | Latest cancelled bookings, default limit 20 |
 | getUpcomingFlights(limit) | List\<Map\> | Flights from today onwards, default limit 20 |
-| getBusiestRoutes(limit) | List\<Map\> | Top routes by booking count, default limit 10 |
+| getBusiestRoutes(limit, startDate, endDate, filterSeason) | List\<Map\> | Top routes by booking count, default limit 10 |
+| trackReservations(filterDate, filterUsername, filterStatus) | List\<Map\> | Search and filter all reservations for the admin reservations table |
+| trackFlights(filterDate, filterNumber) | List\<Map\> | Get flights for the admin flight tracker, optionally filtered by date and number |
+| getAdjacentFlightDates(currentDate) | Map\<String, String\> | Returns the previous and next dates that have flights, used for pagination in the tracker |
+| updateFlightStatus(flightId, newStatus) | Boolean | Update the status of a flight (Scheduled, Delayed, Cancelled, or Completed) |
+| getBookingsPerFlight(limit, filterDate, filterSeason) | List\<Map\> | Booking count per individual flight, used for analytics |
+| getPendingChangeRequests() | List\<Map\> | Get all passenger info change requests with pending status |
+| approveChangeRequest(userId) | Boolean | Approve a pending change request and apply the update |
+| rejectChangeRequest(userId) | Boolean | Reject a pending change request |
+
+### ComplaintDAO
+
+| Method | Returns | Description |
+|---|---|---|
+| submitComplaint(userId, content) | Boolean | Insert a new complaint for the given user |
+| getComplaintsForUser(userId) | List\<Map\> | Get all complaints for a user, most recent first |
+| getAllComplaints() | List\<Map\> | Get all complaints across all users including user email, for the admin page |
+| replyToComplaint(complaintId, reply) | Boolean | Save an admin reply and set the complaint status to resolved |
 
 ---
 
@@ -102,9 +132,9 @@ data class Flight(
     departureDate, departureTime, arrivalTime,
     arrivalDayOffset,   // 0 = same day, 1 = next day
     durationMinutes,
-    priceEconomy,      
-    priceBusiness,      
-    priceFirst         
+    priceEconomy,
+    priceBusiness,
+    priceFirst
 )
 ```
 
@@ -154,14 +184,45 @@ data class LoginResult(
 
 ### UserSession
 
-Stored in the session cookie. Provides the data available to every template.
+Stored in the session cookie. Provides the data available to every template. Also temporarily holds pending booking and reschedule data between the confirmation step and payment.
 
 ```kotlin
 data class UserSession(
-    username,   // email address
+    username,            // email address
     loggedIn,
-    message,    // flash message, cleared after display
-    isAdmin
+    message,             // flash message, cleared after display
+    isAdmin,
+    pendingBooking,      // holds booking data between confirm and payment
+    pendingReschedule,   // holds reschedule data between confirm and payment
+    rescheduleBookingId  // ID of the booking being rescheduled
+)
+```
+
+### PendingBooking
+
+Stored temporarily in the session after /confirm-booking and cleared after /payment processes it.
+
+```kotlin
+data class PendingBooking(
+    flightIds,
+    totalPrice,
+    passengers,
+    contactEmail,
+    contactPhone,
+    tripType
+)
+```
+
+### PendingReschedule
+
+Stored temporarily in the session when a reschedule requires an extra payment, cleared after /payment processes it.
+
+```kotlin
+data class PendingReschedule(
+    bookingId,
+    newFlightIds,
+    newTotalPrice,
+    passengerSeatSelections  // Map of passengerId to comma-separated seats e.g. "3A,7A"
 )
 ```
 
@@ -171,11 +232,11 @@ Represents a registered user account.
 
 ```kotlin
 data class User(
-    userId,      
+    userId,
     firstName, middleName, lastName,
     email,
     passwordHash,
-    createdAt   
+    createdAt
 )
 ```
 
@@ -212,3 +273,5 @@ SQLite database at database/flights.db. Connections are managed through Database
 | booking_flights | Links bookings to one or more flights to support multi-leg journeys |
 | booking_passengers | Passenger details per booking (name, ID, type, assigned seat) |
 | frequent_flyer | Frequent flyer membership data (tier, points, miles balance) |
+| complaints | Customer complaints (user, content, status, admin reply) |
+| change_requests | Passenger info change requests pending admin approval |
