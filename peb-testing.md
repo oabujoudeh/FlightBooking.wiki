@@ -6,7 +6,7 @@ This page covers both the automated tests written in Kotlin and the manual brows
 
 ## Automated Tests
 
-The automated tests live in src/test/kotlin/ and are run with Gradle. They cover the backend logic — security, routing, data access, and utility functions. There are six test files in total.
+The automated tests live in src/test/kotlin/ and are run with Gradle. They cover the backend logic — security, routing, data access, and utility functions. There are seven test files in total.
 
 ### SecurityTest
 
@@ -67,6 +67,12 @@ Tests the HTTP routes in Routing.kt using Ktor's test application.
 | Admin chart blocked for non-admins | /admin/chart/bookings-over-time redirects to / |
 | Admin status chart blocked | /admin/chart/booking-status redirects to / |
 | Admin routes chart blocked | /admin/chart/busiest-routes redirects to / |
+| Complaint page requires login | GET /complaint without a session redirects to /login |
+| Submit complaint requires login | POST /complaint without a session redirects to /login |
+| Admin complaints page requires admin | GET /admin/complaints without admin redirects to / |
+| Admin complaints reply requires admin | POST /admin/complaints/reply without admin redirects to / |
+| Payment page loads | GET /payment returns 200 |
+| Payment success page loads | GET /payment-success returns 200 |
 
 ### UserDAOTest
 
@@ -129,18 +135,36 @@ Tests the helper functions in Utils.kt.
 | connectingFlightToMap has all keys | Map contains all fields for both legs plus layover and pricing |
 | connectingFlightToMap pricing | Economy prices add up correctly; null in either leg makes the combined price null |
 
+### ComplaintDAOTest
+
+Tests the complaint data access functions in ComplaintDAO.kt.
+
+| Test | What it checks |
+|---|---|
+| Submit complaint returns true | Valid userId and content inserts successfully |
+| Submit complaint with invalid user | A userId that does not exist returns false |
+| getComplaintsForUser returns list | A user with complaints gets a non-null result |
+| getComplaintsForUser returns empty for unknown user | A userId with no complaints returns an empty list |
+| getComplaintsForUser has expected keys | Each entry has complaintId, content, status, reply, createdAt |
+| New complaint has pending status | A freshly submitted complaint has status "pending" |
+| getAllComplaints returns list | Result is not null |
+| getAllComplaints has expected keys | Each entry has complaintId, content, status, reply, createdAt, userEmail |
+| replyToComplaint returns true | Valid complaintId and reply text updates successfully |
+| replyToComplaint sets status to resolved | After reply, status is "resolved" not "pending" |
+| replyToComplaint with invalid ID returns false | A complaintId that does not exist returns false |
+
 ---
 
 ## Manual Template Testing
 
 These tests were done by hand in the browser, checking layout, data display, and interactions on each page.
 
-### booking.peb (Home Page)
+### searchFlight.peb (Home Page)
 
 | Test | Expected | Status |
 |---|---|---|
 | Page loads without login | Booking form shown, Login in navbar | Pass |
-| Page loads with login | Booking form shown, Profile in navbar | Pass |
+| Page loads with login | Booking form shown, Profile and Complaint in navbar | Pass |
 | Trip type toggle | Switching to return shows return date, one-way hides it | Pass |
 | Airport autocomplete | Typing 2+ characters shows suggestions | Pass |
 | Swap button | Departure and destination values swap | Pass |
@@ -219,6 +243,78 @@ These tests were done by hand in the browser, checking layout, data display, and
 | Cancellations table | Only cancelled bookings shown | Pass |
 | Upcoming flights table | Future flights listed in date order | Pass |
 | Non-admin access blocked | Admin chart routes redirect to / | Pass |
+| Complaints button visible | Complaints button shown in header row | Pass |
+| Complaints button navigates correctly | Clicking it opens the admin complaints page | Pass |
+
+### complaint.peb
+
+| Test | Expected | Status |
+|---|---|---|
+| Page requires login | Not logged in redirects to /login | Pass |
+| Page loads when logged in | Complaint form displayed | Pass |
+| Complaint link in navbar | Visible when logged in, not when logged out | Pass |
+| Submit empty form | Error message shown | Pass |
+| Submit valid complaint | Success message shown, complaint appears in history below | Pass |
+| History shows pending badge | Newly submitted complaint shows pending status | Pass |
+| History shows reply | When admin has replied, reply text is visible below complaint | Pass |
+| History shows resolved badge | Replied complaint shows resolved status | Pass |
+| No history | If no previous complaints, empty state message shown | Pass |
+
+### admin_complaints.peb
+
+| Test | Expected | Status |
+|---|---|---|
+| Page requires admin | Non-admin redirected to / | Pass |
+| Complaints listed | All submitted complaints visible with user email | Pass |
+| Pending complaint shows reply form | Textarea and Send Reply button visible | Pass |
+| Resolved complaint shows no form | Reply form not shown after reply sent | Pass |
+| Resolved complaint shows reply text | Admin reply visible in the resolved row | Pass |
+| Send reply updates status | After submitting reply, status badge changes to resolved | Pass |
+| No complaints | Empty state shown with no crash | Pass |
+
+### payment.peb
+
+| Test | Expected | Status |
+|---|---|---|
+| Page loads after booking confirmation | Total price displayed correctly | Pass |
+| Submit payment | Redirects to payment success page | Pass |
+| Booking created after payment | Booking appears in user profile after success | Pass |
+
+### payment-success.peb
+
+| Test | Expected | Status |
+|---|---|---|
+| Page loads after payment | Confirmation message displayed | Pass |
+| Link to profile works | User can navigate to profile to see new booking | Pass |
+
+### reschedule_seats.peb
+
+| Test | Expected | Status |
+|---|---|---|
+| Page loads for valid booking | Seat map and passenger list shown | Pass |
+| Passenger names pre-filled | Names from original booking appear in form | Pass |
+| Price difference shown | Extra charge displayed if new flight is more expensive | Pass |
+| Free reschedule shown | Free label shown if new flight is same price or cheaper | Pass |
+| Seat selection works | Seats can be assigned to each passenger | Pass |
+| Submit redirects to payment if extra charge | Payment page shown when surcharge applies | Pass |
+| Submit completes immediately if free | Booking updated without going to payment | Pass |
+
+### admin_requests.peb
+
+| Test | Expected | Status |
+|---|---|---|
+| Pending requests listed | All pending info change requests shown | Pass |
+| Approve button updates request | Request removed from list after approval | Pass |
+| Reject button removes request | Request removed from list after rejection | Pass |
+| No pending requests | Empty state shown with no crash | Pass |
+
+### update_info.peb
+
+| Test | Expected | Status |
+|---|---|---|
+| Page loads for valid booking | Booking ID shown, name and ID fields present | Pass |
+| Submit request | Redirects to profile with success message | Pass |
+| Invalid booking ID | Redirects to profile | Pass |
 
 ---
 
