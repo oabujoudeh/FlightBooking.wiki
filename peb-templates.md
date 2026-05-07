@@ -1,38 +1,48 @@
 # Pebble Templates
 
-All frontend pages are rendered server-side using Pebble templates. The template files live in `src/main/resources/templates/` and use the `.peb` extension.
+All frontend pages are rendered server-side using Pebble templates. The template files live in src/main/resources/templates/ and use the .peb extension.
 
 ---
 
 ## Template Hierarchy
 
-Every page extends `base.peb`, which holds the shared HTML structure that all pages use. The exception is the password pages, which are standalone.
+Every page extends base.peb, which holds the shared HTML structure that all pages use. The exceptions are the password pages, which are standalone.
 
 ```
 base.peb
-├── booking.peb          (Home / flight search)
+├── searchFlight.peb     (Home / flight search)
+├── booking.peb          (Legacy home page — superseded by searchFlight.peb)
 ├── login.peb            (Login form)
 ├── register.peb         (Registration form)
 ├── flights.peb          (Search results)
 ├── confirmBooking.peb   (Seat selection + passenger details)
+├── reschedule_seats.peb (Seat selection for rescheduled bookings)
 ├── editBooking.peb      (Edit an existing booking)
+├── update_info.peb      (Passenger info change request form)
+├── payment.peb          (Payment page)
+├── payment-success.peb  (Payment confirmation)
 ├── profile.peb          (User profile + booking list)
-└── adminHome.peb        (Admin dashboard)
+├── complaint.peb        (Submit a complaint + complaint history)
+├── adminHome.peb        (Admin dashboard)
+├── admin_requests.peb   (Admin — pending passenger info change requests)
+└── admin_complaints.peb (Admin — view and reply to complaints)
 ```
 
-`forgotPwd.peb` and `reset-password.peb` do not extend `base.peb` — they are simple standalone pages.
+forgotPwd.peb and reset-password.peb do not extend base.peb — they are simple standalone pages.
 
 ---
 
 ## base.peb — Master Layout
 
-This is the shared wrapper that every page slots into. It contains the navbar, the skip-to-content link for keyboard users, and the main landmark element that the page content goes inside. The navbar shows a Profile link if the user is logged in, or a Login link if not.
+This is the shared wrapper that every page slots into. It contains the navbar, the skip-to-content link for keyboard users, and the main landmark element that the page content goes inside.
 
-The template exposes three blocks that child pages fill in: `title` for the page title, `head` for any extra head content, and `content` for the main page body.
+When the user is logged in the navbar shows a Profile link and a Complaint link. When not logged in it shows a Login link instead.
+
+The template exposes three blocks that child pages fill in: title for the page title, head for any extra head content, and content for the main page body.
 
 ---
 
-## booking.peb — Home Page
+## searchFlight.peb — Home Page
 
 The landing page. Has a hero section at the top with the airline branding, then a booking form below it. The form lets users choose one-way or return, pick the number of adults and children, type in departure and destination airports (with live autocomplete), and select travel dates. There is also a swap button to flip the departure and destination around. A sidebar next to the form shows travel announcements.
 
@@ -70,39 +80,81 @@ Shows the results after a user searches for a flight. Direct flights appear as c
 
 ## confirmBooking.peb — Seat Selection and Passenger Details
 
-This is the most complex template in the project. It has two panels side by side — passenger forms on the left and an interactive seat map on the right.
+The most complex template in the project. It has two panels side by side — passenger forms on the left and an interactive seat map on the right.
 
-The passenger forms have one section per traveller. Each person needs a full name, an ID or passport number, and a seat selected from the map. Clicking "Select Seat" activates the map for that passenger.
+The passenger forms have one section per traveller. Each person needs a full name, an ID or passport number, and a seat selected from the map. Clicking Select Seat activates the map for that passenger.
 
 The seat map stays fixed on screen while the forms scroll. Seats are colour coded by class and exit rows are highlighted. Occupied seats are greyed out and cannot be selected. JavaScript manages which passenger is active, handles seat clicks, prevents the same seat being picked twice, and validates the form before submission.
 
 ---
 
+## reschedule_seats.peb — Reschedule Seat Selection
+
+Shown during the rebooking flow when a user reschedules an existing flight. Works the same way as confirmBooking.peb but pre-fills passenger names from the original booking and shows a price difference summary — how much extra is owed if the new flight is more expensive, or that the change is free if it is cheaper.
+
+---
+
 ## editBooking.peb — Edit Booking
 
-Shown when a user wants to change an existing booking from their profile. Displays the booking summary and flight details, and lets the user update passenger names and ID numbers. Seat and passenger type are shown but cannot be changed. There is also a button to cancel the booking entirely.
+Shown when a user wants to change an existing booking from their profile. Displays the booking summary and flight details, and lets the user update passenger names and ID numbers. Seat and passenger type are shown but cannot be changed. There is also a button to cancel the booking entirely and a button to start the reschedule flow.
+
+---
+
+## update_info.peb — Passenger Info Change Request
+
+A form that lets a user request a change to their passenger name or ID number on an existing booking. The request is sent to an admin for approval rather than applied immediately.
+
+---
+
+## payment.peb — Payment
+
+Shown after the passenger details are confirmed. Displays the total price and collects payment. On submission the booking is created and the user is redirected to the payment success page.
+
+---
+
+## payment-success.peb — Payment Success
+
+A confirmation page shown after a successful payment. Confirms the booking has been created and prompts the user to view their profile.
 
 ---
 
 ## profile.peb — User Profile
 
-Shows the logged-in user's bookings as a list of cards. Each card shows the booking ID, date, status, price, and the full flight details for that booking. There is an edit link on each card and a logout button at the top.
+Shows the logged-in user's bookings as a list of cards. Each card shows the booking ID, date, status, price, and the full flight details for that booking. There is an edit link on each card, a logout button, and navigation to personal info and EAJO Miles sections.
+
+---
+
+## complaint.peb — Submit a Complaint
+
+Lets a logged-in user submit a complaint in a free-text field. Below the form, the page shows the user's full complaint history with the status of each one (pending or resolved) and the admin reply when one has been sent.
 
 ---
 
 ## adminHome.peb — Admin Dashboard
 
-Shown instead of the normal home page when an admin logs in. Has a stats row at the top showing total registered users, then a grid of charts — bookings over time, booking status breakdown, and busiest routes. Below that are three tables covering recent bookings, recent cancellations, and upcoming flights. The bookings table has a search bar for filtering.
+Shown instead of the normal home page when an admin logs in. Has a header row with buttons for Pending Requests and Complaints, and a registered users count. Below that is a grid of three charts — bookings over time, booking status breakdown, and busiest routes. The main area has tables covering recent bookings, recent cancellations, upcoming flights, and a flight status tracker.
+
+---
+
+## admin_requests.peb — Pending Info Change Requests
+
+An admin-only page listing all passenger info change requests that are waiting for approval. Each row shows the user, the requested change, and Approve/Reject buttons.
+
+---
+
+## admin_complaints.peb — Complaints
+
+An admin-only page listing all complaints submitted by passengers. Each row shows the user's email, the complaint content, the date, the current status, and a reply form for pending complaints. Once a reply is sent the status is set to resolved.
 
 ---
 
 ## Template Variables
 
-Variables are passed from `Routing.kt` to each template as a map. These four are available on every page:
+Variables are passed from Routing.kt to each template as a map. These four are available on every page:
 
 | Variable | Type | Description |
 |---|---|---|
-| `loggedIn` | Boolean | Whether the user is logged in |
-| `username` | String | The user's email address |
-| `message` | String | A flash message shown once then cleared |
-| `isAdmin` | Boolean | Whether the user has admin access |
+| loggedIn | Boolean | Whether the user is logged in |
+| username | String | The user's email address |
+| message | String | A flash message shown once then cleared |
+| isAdmin | Boolean | Whether the user has admin access |
