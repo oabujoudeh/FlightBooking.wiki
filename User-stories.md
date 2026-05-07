@@ -1,4 +1,4 @@
-# Job Stories — EJO Air Flight Booking System
+# Job Stories — EAJO Air Flight Booking System
 
 Job stories follow the format:
 **"When I [situation], I want to [motivation], so I can [expected outcome]."**
