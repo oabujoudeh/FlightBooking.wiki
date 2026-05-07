@@ -23,14 +23,27 @@ All HTTP routes are defined in src/main/kotlin/Routing.kt inside the configureRo
 | POST | /book-flights | No | Seat selection and passenger details page |
 | POST | /confirm-booking | Yes | Submit final booking and redirect to payment |
 | GET | /payment | No | Payment page |
-| POST | /payment | No | Process payment |
+| POST | /payment | Yes | Process payment and create booking |
 | GET | /payment-success | No | Payment success confirmation page |
 | GET | /edit-booking | Yes | Edit booking page |
 | POST | /update-booking | Yes | Save booking changes |
 | POST | /cancel-booking | Yes | Cancel a booking |
+| GET | /update-passenger-info | Yes | Passenger info change request form |
+| POST | /submit-info-request | Yes | Submit passenger info change request |
+| GET | /reschedule/flights | Yes | Search replacement flights for a reschedule |
+| POST | /reschedule/select-seats | Yes | Seat selection page for a reschedule |
+| POST | /reschedule/confirm | Yes | Confirm and execute the reschedule |
+| GET | /complaint | Yes | Submit a complaint and view complaint history |
+| POST | /complaint | Yes | Submit a new complaint |
 | GET | /admin/chart/bookings-over-time | Admin | PNG chart: bookings over time |
 | GET | /admin/chart/booking-status | Admin | PNG chart: booking status breakdown |
 | GET | /admin/chart/busiest-routes | Admin | PNG chart: busiest routes |
+| POST | /admin/update-flight-status | Admin | Update the status of a flight |
+| GET | /admin/flights-fragment | Admin | JSON feed of flights for the dashboard tracker |
+| GET | /admin/pending-requests | Admin | View pending passenger info change requests |
+| POST | /admin/handle-request | Admin | Approve or reject a passenger info change request |
+| GET | /admin/complaints | Admin | View all customer complaints |
+| POST | /admin/complaints/reply | Admin | Reply to a complaint and mark it resolved |
 | GET | /static/* | No | Static assets (CSS, JS) |
 
 ---
@@ -65,13 +78,13 @@ GET /search-airports — JSON endpoint used for the autocomplete on the booking 
 
 POST /book-flights — Takes the selected flight and passenger counts. Parses the flight ID and cabin class from the selection string. Loads the flight details and generates the seat map using AircraftConfigs and SeatDAO. Renders confirmBooking.peb with the seat layout and passenger form data.
 
-POST /confirm-booking — Requires login. Collects the outbound and optional return flight IDs and cabin classes, then redirects to /payment. The route also calculates the total price based on cabin class and number of passengers, collects passenger details from the form, and creates the booking via UserDAO.createBooking() before redirecting to /profile on success.
+POST /confirm-booking — Requires login. Collects the outbound and optional return flight IDs, cabin classes, passenger details, and contact information. Calculates the total price and stores everything in the session as a pending booking, then redirects to /payment.
 
-GET /payment — Renders the payment page (payment.peb).
+GET /payment — Renders the payment page with the total price passed as a query parameter.
 
-POST /payment — Redirects to /payment-success.
+POST /payment — Requires login. Reads the pending booking from the session. If it is a reschedule payment, calls UserDAO.executeReschedule(). Otherwise calls UserDAO.createBooking() to create the booking, clears the pending booking from the session, and redirects to /payment-success.
 
-GET /payment-success — Renders the payment success confirmation page (payment-success.peb).
+GET /payment-success — Renders the payment success confirmation page.
 
 ### Profile and Booking Management
 
@@ -83,15 +96,47 @@ POST /update-booking — Requires login. Collects updated passenger names, ID nu
 
 POST /cancel-booking — Requires login. Calls UserDAO.cancelBooking() with the booking ID and user ID. Redirects to /profile.
 
+GET /update-passenger-info — Requires login. Loads the booking by ID and renders update_info.peb so the user can request a name or ID change.
+
+POST /submit-info-request — Requires login. Submits the change request via UserDAO.insertChangeRequest() for admin review. Redirects to /profile with a success flag.
+
+### Reschedule Flow
+
+GET /reschedule/flights — Requires login. Accepts a booking ID, new departure date, and optional return date. Loads the original booking details, saves the booking ID to the session, and searches for available replacement flights excluding the original ones. Renders flights.peb with reschedule-specific flags.
+
+POST /reschedule/select-seats — Requires login. Takes the selected replacement flight and calculates the price difference against the original booking. Builds the seat map for the new flight and renders reschedule_seats.peb with pre-filled passenger names and pricing information.
+
+POST /reschedule/confirm — Requires login. Collects the new seat selections for each passenger. If there is an extra charge, stores the reschedule data in the session and redirects to /payment. If the change is free, calls UserDAO.executeReschedule() immediately and redirects to the edit booking page.
+
+### Complaints
+
+GET /complaint — Requires login. Loads the user's complaint history via ComplaintDAO.getComplaintsForUser() and renders complaint.peb.
+
+POST /complaint — Requires login. Saves the complaint to the database via ComplaintDAO.submitComplaint() and sends a notification email to the support address. Renders the complaint page with a success message and the updated history.
+
 ### Admin Charts
 
 All three admin chart routes check session.isAdmin and redirect non-admins to /. They call the relevant AdminDAO method for data, pass it to ChartService to generate a PNG image, and serve it via respondBytes() with a PNG content type.
+
+### Admin Management
+
+POST /admin/update-flight-status — Requires admin. Updates the status of a flight (Scheduled, Delayed, Cancelled, or Completed) via AdminDAO.updateFlightStatus(). Returns 403 for non-admins and 400 if required parameters are missing.
+
+GET /admin/flights-fragment — Requires admin. Returns a JSON response containing flight tracking data for a given date, used by the admin dashboard to refresh the flight table without a full page reload. Accepts flightDate and flightNumber as optional query parameters for filtering.
+
+GET /admin/pending-requests — Requires admin. Fetches all pending passenger info change requests via AdminDAO.getPendingChangeRequests() and renders admin_requests.peb.
+
+POST /admin/handle-request — Requires admin. Accepts an action of approve or reject and calls the relevant AdminDAO method. Redirects back to /admin/pending-requests.
+
+GET /admin/complaints — Requires admin. Fetches all complaints across all users via ComplaintDAO.getAllComplaints() and renders admin_complaints.peb.
+
+POST /admin/complaints/reply — Requires admin. Saves the admin reply and sets the complaint status to resolved via ComplaintDAO.replyToComplaint(). Redirects back to /admin/complaints.
 
 ---
 
 ## Session Management
 
-Sessions are configured in UserSession.kt. They use a cookie named user_session with a 1-hour max age. The session stores username, loggedIn, message, and isAdmin.
+Sessions are configured in UserSession.kt. They use a cookie named user_session with a 1-hour max age. The session stores username, loggedIn, message, isAdmin, and temporary fields for pending bookings and reschedule data.
 
 The helper function nonNullSessionData() wraps getSessionData() to return a map with guaranteed non-null values for use in templates.
 
