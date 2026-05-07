@@ -4,6 +4,8 @@
  
 This database is built on **SQLite** and powers the flight booking platform, covering airport and route management, flight scheduling, user accounts, frequent flyer programs, booking management, customer complaints, and information change requests. It consists of **13 tables** organised into the following modules:
  
+<img width="1073" height="993" alt="Screenshot 2026-05-07 at 17 51 58" src="https://github.com/user-attachments/assets/e66b60ba-1fec-48c2-b858-b1b564ef3457" />
+
 ---
  
 ## Module 1: Routes & Flights
