@@ -143,26 +143,24 @@ The colour scheme was chosen to convey trust, professionalism, and a premium fee
 
 ---
 
-## Page-by-Page Flow
-
-### Regular User Flow
-
-1. **Home** (`/`) — hero + booking form. User searches for flights. User picks outbound (and optionally return) flight.
-2. **Flight Results** (`/search-flights`) — list of matching flights.
-3. **Confirm Booking** (`/book-flights`) — flight summary + passenger details + interactive seat map. User fills in passenger info, selects seats, and submits.
-4. **Payment** (`/payment`) - User fills in card details and pays.
-5. **Payment-Success** (`/payment-success`) - User sees payment confirmation and can go to profile to see booking.
-6. **Profile** (`/profile`) — shows all active bookings and loyalty points ( Air Miles). User can either go to edit booking, return to homepage, or logout.
-7. **Edit Booking** (`/edit-booking?id=X`) — User can view full reservation details and cancel the booking.
-### Auth Flow
-
-1. **Login** (`/login`) — email + password. Redirects back to the referring page on success.
-2. **Register** (`/register`) — full name + email + password. Redirects to login on success.
-3. **Forgot Password** (`/forgot-password`) — enter email, receive OTC via email.
-4. **Reset Password** (`/reset-password`) — enter OTC + new password.
-5. **Logout** (`/logout`) — clears session, redirects to home.
-
 ### Admin Flow
 
-1. **Admin Home** (`/`) — when `isAdmin` is true, the home page renders the admin dashboard instead of the booking form.
-2. **Chart endpoints** (`/admin/chart/*`) — serve PNG chart images for bookings over time, booking status breakdown, and busiest routes.
+1. Admin dashboard (`GET /`) — admin users see `adminHome.peb`, including:
+   - reservation tracking filters
+   - recent bookings
+   - recent cancellations
+   - upcoming flights
+   - user counts
+   - pending change requests
+   - charts and route analytics
+2. Admin change-request review (`GET /admin/pending-requests`) — render `adminRequests.peb`.
+3. Handle request (`POST /admin/handle-request`) — approve or reject user information change requests.
+4. Chart endpoints:
+   - `GET /admin/chart/bookings-over-time`
+   - `GET /admin/chart/booking-status`
+   - `GET /admin/chart/busiest-routes`
+   These return PNG charts generated server-side.
+5. Admin flight status update (`POST /admin/update-flight-status`) — update flight status from the dashboard.
+6. Admin flight table fragment (`GET /admin/flights-fragment`) — AJAX endpoint for paginated flight tracking.
+7. Admin complaints (`GET /admin/complaints`) — render `adminComplaints.peb` for support staff responses.
+8. Admin complaint reply (`POST /admin/complaints/reply`) — send reply to a user complaint.
