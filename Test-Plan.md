@@ -90,7 +90,6 @@ We use a combination of:
 - [x] All three charts render correctly
 - [x] Recent bookings table is populated
 - [x] Search bar filters bookings
-- [x] Cancellations table shows only cancelled bookings
 - [x] Upcoming flights table shows future flights
 ### Responsive and Accessibility
 - [x] All pages usable at 375px width (mobile)
