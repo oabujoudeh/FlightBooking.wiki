@@ -69,44 +69,8 @@ This page tracks the results of testing performed throughout the project.
 
 All automated tests are run via ./gradlew test and enforced through a GitHub Actions CI/CD pipeline on every push and pull request to main.
 
-### Test Suite Summary
-<img width="1296" height="839" alt="Screenshot 2026-05-04 at 21 53 18" src="https://github.com/user-attachments/assets/2143469d-05e1-4351-a773-c769c71a82c7" />
-
----
-
-
-### RoutingTest — 18 tests
-<img width="1168" height="890" alt="Screenshot 2026-05-04 at 22 07 41" src="https://github.com/user-attachments/assets/20a7313a-91ac-42db-9410-f72278934d97" />
-
----
-
-### SecurityTest — 12 tests
-<img width="1214" height="782" alt="Screenshot 2026-05-04 at 22 07 18" src="https://github.com/user-attachments/assets/c6c5a7d7-37d4-465a-9477-932dfad97afc" />
-
----
-
-### OTCTest — 9 tests
-<img width="1156" height="704" alt="Screenshot 2026-05-04 at 22 06 56" src="https://github.com/user-attachments/assets/6fb84cb7-4bc0-4429-8b7e-ac4fab78caff" />
-
----
-
-### UtilsTest — 11 tests
-<img width="1161" height="767" alt="Screenshot 2026-05-04 at 22 05 52" src="https://github.com/user-attachments/assets/c139da9f-c0f6-4691-bfd2-2588aaf18dae" />
-
----
-
-### AdminDAOTest — 17 tests
-<img width="1142" height="928" alt="Screenshot 2026-05-04 at 22 05 35" src="https://github.com/user-attachments/assets/e79d33ab-5934-479e-aecf-3fcab0eee70a" />
-
----
-
-### UserDAOTest — 12 tests
-<img width="1223" height="848" alt="Screenshot 2026-05-04 at 22 05 01" src="https://github.com/user-attachments/assets/111fd54d-8f16-42e0-a70b-7c74f3439f52" />
-
----
-
-## CI/CD Pipeline
-<img width="631" height="536" alt="Screenshot 2026-05-04 at 21 56 08" src="https://github.com/user-attachments/assets/654e61b8-b8d9-460e-b37d-56dae811146b" />
+### Test Summary
+<img width="2524" height="974" alt="Screenshot 2026-05-08 162917" src="https://github.com/user-attachments/assets/4c994866-2a55-4569-a69c-5dfc467ee694" />
 
 Tests are automatically run on every push and pull request to main via GitHub Actions.
 
