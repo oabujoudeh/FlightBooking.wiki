@@ -21,6 +21,29 @@ Stores administrator login credentials and account details for staff who manage 
 | `full_name`     | Full name of the administrator                         |
 | `email`         | Unique email address associated with the admin account |
 
+## Module 1: Users
+
+### `users` — User Accounts
+
+Stores passenger account information including authentication details and profile data used across bookings and system interactions.
+
+| Column          | Description                                     |
+| --------------- | ----------------------------------------------- |
+| `user_id`       | Auto-increment primary key                      |
+| `first_name`    | User’s first name                               |
+| `middle_name`   | User’s middle name (optional)                   |
+| `last_name`     | User’s last name                                |
+| `email`         | Unique email address used for login and contact |
+| `password_hash` | Hashed password for secure authentication       |
+| `create_at`     | Timestamp when the account was created          |
+
+ 
+- A **route** connects two **airports** and generates many **flights** over time
+- A **booking** belongs to one **user** and can contain multiple **flight legs** and **passengers**
+- **frequent_flyer** is an optional one-to-one extension of a user account
+- **seats** records the full seat map for each flight instance, tracking occupancy per seat
+- **complaints** and **change_requests** are both user-initiated support records managed through an admin approval workflow
+
 ## Module 2: Airports
 
 ### `airports` — Airport Information
@@ -174,25 +197,3 @@ Internal SQLite system table used to track the last sequence number for tables t
 | `name` | Name of the table that uses AUTOINCREMENT     |
 | `seq`  | Last used auto-increment value for that table |
 
-## Module 1: Users
-
-### `users` — User Accounts
-
-Stores passenger account information including authentication details and profile data used across bookings and system interactions.
-
-| Column          | Description                                     |
-| --------------- | ----------------------------------------------- |
-| `user_id`       | Auto-increment primary key                      |
-| `first_name`    | User’s first name                               |
-| `middle_name`   | User’s middle name (optional)                   |
-| `last_name`     | User’s last name                                |
-| `email`         | Unique email address used for login and contact |
-| `password_hash` | Hashed password for secure authentication       |
-| `create_at`     | Timestamp when the account was created          |
-
- 
-- A **route** connects two **airports** and generates many **flights** over time
-- A **booking** belongs to one **user** and can contain multiple **flight legs** and **passengers**
-- **frequent_flyer** is an optional one-to-one extension of a user account
-- **seats** records the full seat map for each flight instance, tracking occupancy per seat
-- **complaints** and **change_requests** are both user-initiated support records managed through an admin approval workflow
