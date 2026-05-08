@@ -45,14 +45,16 @@ Every page in the EAJO Air application has been built with screen reader and key
 Scanned at `http://localhost:8080`
 
 **Result:** 0 issues detected. No changes required.
-<img width="800" alt="Home Page :" src="https://github.com/user-attachments/assets/b13044d0-e8fc-4484-b5fc-b74211978a04" />
+<img width="1873" height="1141" alt="Screenshot 2026-05-08 at 16 22 05" src="https://github.com/user-attachments/assets/15e07eeb-f6c5-42c4-925c-3d23b3d64a17" />
+
 
 
 ### Login
 Scanned at `http://localhost:8080/login`
 
 **Result:** 0 issues detected. No changes required.
-<img width="800" alt="Login :login" src="https://github.com/user-attachments/assets/ad481b89-588c-4484-9cd4-8102efb6db0a" />
+<img width="1875" height="1138" alt="login" src="https://github.com/user-attachments/assets/e66ceee8-ab51-4069-af82-844c55063ac1" />
+
 
 
 ### Register
@@ -66,13 +68,10 @@ Scanned at `http://localhost:8080/register`
 Scanned at `http://localhost:8080/payment`
 
 **Result:** 0 issues detected. No changes required.
+<img width="1873" height="1134" alt="payment" src="https://github.com/user-attachments/assets/382384ae-1f20-4808-87be-db7c6207ecb3" />
 
 
-### Payment Success
-Scanned at `http://localhost:8080/payment-success`
 
-**Result:** 0 issues detected. No changes required.
-<img width="800" alt="payment :payment" src="https://github.com/user-attachments/assets/a0200588-de76-4c45-8287-35b81fb57861" />
 
 ---
 
@@ -98,7 +97,8 @@ Scanned at `http://localhost:8080/book-flights`
 - **Missing `<h1>` (issue 7):** Added a visually hidden `<h1 class="sr-only">Complete Booking</h1>` at the top of the content block.
 - **EXIT label contrast (issues 1–3):** The `.exit-label` text was coloured `#c19b2e` (gold) on a `#f3f1eb` background, giving a contrast ratio of only 2.32:1 against the required 4.5:1. Changed the colour to `#7a5c00` (dark amber), achieving approximately 5.6:1.
 <img width="800" alt="book-flights :book-flights" src="https://github.com/user-attachments/assets/919becd7-3c56-445e-92dc-5e18f758c995" />
-<img width="800" alt="book-flights :book-flights 2" src="https://github.com/user-attachments/assets/0e66f42b-8f6c-4b9a-b6a4-bff9d0947fdd" />
+
+<img width="1866" height="1141" alt="Screenshot 2026-05-08 at 16 44 52" src="https://github.com/user-attachments/assets/14a423ef-2639-43b1-a9de-ab84ae2a136f" />
 
 ---
 
@@ -117,7 +117,8 @@ Scanned at `http://localhost:8080/profile`
 - **Button contrast (issue 1):** The `.profile-page .primary-btn` override set `color: white` on a `#d4af37` (gold) background, giving a contrast ratio of only 2.1:1. Changed the text colour to `var(--navy)` (`#0b1f3a`), achieving approximately 7.9:1.
 - **Missing `<h1>` (issue 2):** The page title was marked up as `<h2>Your Profile</h2>`. Promoted it to `<h1>`. The two sub-section headings (`Your Bookings`, `Loyalty Points`) were then adjusted from `<h3>` down to `<h2>` to keep heading levels sequential.
 <img width="800" alt="profile :profile" src="https://github.com/user-attachments/assets/ab1333cf-4e32-4d0c-82b4-ca49cbebc9e5" />
-<img width="800" alt="profile :profile 2" src="https://github.com/user-attachments/assets/0cf7b4cc-1795-4b8f-9b50-1ce7e7ce3139" />
+<img width="1878" height="1139" alt="profile" src="https://github.com/user-attachments/assets/48b54e34-dc47-4753-8a95-fd8220d6d526" />
+
 
 ---
 
@@ -157,5 +158,8 @@ Scanned at `http://localhost:8080/search-flights`
 **Root cause:** The `flights.peb` template uses `<main class="layout">` inside the content block, which itself renders inside the `<main id="main-content">` element in `base.peb`, producing two nested `<main>` landmarks.
 
 - **Double `<main>` landmark (issues 1, 2, 3):** The template had `<main class="flights-layout">` nested inside the `<main id="main-content">` from `base.peb`, producing two `<main>` marks on the page. Changed `<main class="flights-layout">` to `<div class="flights-layout">` only one `<main>` landmark exists, removing the nesting conflict and making all landmarks unique. 
+
+<img width="1873" height="1142" alt=":search-flights" src="https://github.com/user-attachments/assets/f38382a9-3bbc-4d9d-b8eb-a531f602a690" />
+
 
 ---
