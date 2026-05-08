@@ -1,190 +1,179 @@
-# Personas
+# Updated Personas (Strictly Matched to Job Stories)
 
-## What is a Persona?
-
-A **persona** is a character based from research that represents a key example of users of the proposed system. Rather than designing for a vague "average user", personas give the team a "real", individual to refer back to throughout the project.
-
-Each persona is built from patterns observed across real users (interviews, surveys, observation) and include:
-
-- **Name** — makes the persona memorable and personal
-- **Background** — age, occupation, tech confidence, relevant life context
-- **Goals** — what they are ultimately trying to achieve with the system
-- **Pain points** — frustrations with current systems or workflows
-- **Job stories** — structured statements of the form *"When (situation), I want to (motivation), so I can (outcome)."*
-- **Behaviours & preferences** — how they interact with technology day-to-day
-
-### Why do personas matter for this project?
-
-The mark scheme explicitly rewards work that traces every design decision back to a persona. Personas should influence:
-
-- Which features are prioritised and why
-- How the UI is laid out and labelled
-- What accessibility requirements apply
-- How the demo narrative is structured
-- How tests are framed acceptance criteria per user type)
+Only features and behaviours that appear in the provided Job Stories are kept.
+Anything not mentioned in the Job Stories has been removed.
+Anything newly added in the Job Stories has been added into the matching persona.
 
 ---
 
-## Project Personas
+# Persona 1 — Marcus Chen, Business Traveller
+
+|                      |                       |
+| -------------------- | --------------------- |
+| **Age**              | 34                    |
+| **Occupation**       | Management Consultant |
+| **Location**         | Leeds, UK             |
+| **Tech confidence**  | High                  |
+| **Travel frequency** | 2–3 flights per month |
+
+## Background
+
+Marcus travels frequently for work across the UK and Europe. He usually books flights himself online and often needs to make quick travel decisions around meetings and client schedules. He values efficiency, real-time updates, and being able to manage his bookings independently without contacting customer support.
 
 ---
 
-### Persona 1 — Marcus Chen, Business Traveller
+## Goals
 
-| | |
-|---|---|
-| **Age** | 34 |
-| **Occupation** | Management Consultant |
-| **Location** | Leeds, UK |
-| **Tech confidence** | High — uses smartphone and laptop daily |
-| **Travel frequency** | 2–3 flights per month for work |
-
-**Background**
-
-Marcus travels regularly for client meetings across the UK and Europe. He books flights himself through his company's site or directly with airlines. He is busy and expects the booking process to be fast and frictionless. He has accumulated enough miles with EJO Air to qualify as a frequent flyer, though he rarely knows whether that status is being recognised at the desk.
-
-**Goals**
-
-- Book flights quickly online without needing to call anyone
-- Find the best flight for his schedule using filters (departure time, number of stopovers, price)
-- Stay informed if his flight is delayed or cancelled so he can rearrange his day
-- Know exactly which terminal to go to and where to collect his bags without hunting for information
-
-**Pain Points**
-
-- Wastes time calling airlines when online systems fail or are unclear
-- Often misses flight status updates because he is in meetings
-- Baggage reclaim information is usually buried or only on physical boards at the airport
-
-**User Stories**
-
-- *As a passenger, I can reserve a flight booking online, so that I don't need to call the airline to book a flight.*
-- *As a passenger, I can set filters such as price, arrival time, stopover etc. so that I do not need to search for flights manually.*
-- *As a passenger, I can receive a text reminder 24 hours before departure OR if a flight is delayed or cancelled so that I will not miss the flight.*
-- *As a passenger, I can check which terminal my flight will depart from and arrive at, and where to check in and collect my baggage (real-time updates).*
-
-**Job Stories**
-
-- When I am about to book a work trip, I want to filter flights by departure time and number of stops, so I can pick the option that fits my schedule without comparing dozens of results manually.
-- When my flight is delayed, I want a text notification immediately, so I can inform my client and rearrange my travel without checking the airline app repeatedly.
+* Complete flight bookings entirely online
+* Filter flights by departure time
+* Receive immediate notifications for delays and cancellations
+* Access terminal information easily
+* See transparent pricing before payment
+* Reschedule flights independently
+* Update personal and contact information through his profile
 
 ---
 
-### Persona 2 — David O'Brien, Family Traveller
+## Pain Points
 
-| | |
-|---|---|
-| **Age** | 42 |
-| **Occupation** | Primary School Teacher |
-| **Location** | Bradford, UK |
-| **Tech confidence** | Moderate — comfortable with everyday apps, less so with complex booking flows |
-| **Travel frequency** | Once or twice a year (family holidays) |
-
-**Background**
-
-David travels with his wife and three children (aged 5, 8, and 11). Family trips are planned weeks in advance and represent a significant financial and logistical commitment. His biggest concern is keeping his family together on the plane — previous experiences of being seated separately have caused real stress, particularly with his youngest. He relies on clear, simple interfaces because he often books on his phone.
-
-**Goals**
-
-- Book multiple tickets in one transaction and guarantee nearby seats for his family
-- Filter by price to stay within the family holiday budget
-- Receive reminders so the family is not caught off-guard by changes
-- Have clear terminal and check-in information to keep the airport experience calm
-
-**Pain Points**
-
-- Seat selection tools are often confusing or charge extra without clarity
-- Being split across the cabin with young children is unacceptable — current systems don't prioritise this
-- Long booking flows on mobile are hard to complete without errors
-
-**User Stories**
-
-- *As a Father, I should be able to get my family's tickets for seats next to each other, so that I can protect and care for my children easily and keep them in eyesight.*
-- *As a passenger, I can reserve a flight booking online, so that I don't need to call the airline to book a flight.*
-- *As a passenger, I can set filters such as price, arrival time, stopover etc. so that I do not need to search for flights manually.*
-- *As a passenger, I can receive a text reminder 24 hours before departure OR if a flight is delayed or cancelled so that I will not miss the flight.*
-- *As a passenger, I can check which terminal my flight will depart from and arrive at, and where to check in and collect my baggage (real-time updates).*
-
-**Job Stories**
-
-- When I am booking flights for my family, I want to select adjacent seats for all five of us in a single step, so I can be confident we will not be separated on the day.
-- When our departure is approaching, I want a reminder text the day before, so the whole family is prepared and we do not risk missing the flight.
+* Comparing flights manually wastes time
+* Late disruption notifications affect meetings and travel plans
+* Hidden fees during checkout are frustrating
+* Contacting staff for flight changes is inconvenient
+* Important airport information is difficult to locate
 
 ---
 
-### Persona 3 — Priya Sharma, Airline Operations Agent
+## Job Stories
 
-| | |
-|---|---|
-| **Age** | 27 |
-| **Occupation** | Customer Service Agent, EJO Air |
-| **Location** | Manchester Airport |
-| **Tech confidence** | High — works with internal systems every shift |
-| **Role** | Split between front desk (check-in/changes) and live chat (online support) |
-
-**Background**
-
-Priya handles passenger queries both at the airport desk and through the airline's website live chat, depending on her shift. At the desk she deals with last-minute bookings, seat changes, and disrupted travel. On live chat she resolves booking problems remotely. In both contexts she needs fast access to flight and passenger data. A key part of her role is recognising frequent flyers and escalating their service accordingly — EJO Air's loyalty customers expect to be acknowledged.
-
-**Goals**
-
-- Quickly look up any passenger's booking and flight details from a single view
-- Make or modify bookings at the desk without relying on the passenger's app
-- Respond to live chat requests with full context on the customer's issue
-- Identify whether a passenger holds frequent flyer status so she can prioritise their service
-
-**Pain Points**
-
-- Switching between multiple internal tools slows her down when queues build up
-- Frequent flyer status is not always visible at a glance — she has to dig through records
-- Passengers on live chat repeat themselves because agents lack a shared history of the conversation
-
-**User Stories**
-
-- *As a front desk operator, I can see flight information and user information to see if changes to a flight can be made at the desk, or if late bookings can be made, so that we can accommodate all customers and answer any questions.*
-- *As a live chat agent, I can view customer support requests and interact with users, so that passengers can all book their tickets smoothly.*
-- *As a staff member of EJO Air, I can tell whether the person who needs help is a regular passenger or a frequent flyer, so that frequent flyers receive priority service.*
-
-**Job Stories**
-
-- When a passenger arrives at my desk with a booking query, I want to pull up their flight and seat information immediately, so I can resolve the issue before the queue grows.
-- When a live chat session opens, I want to see the customer's booking history and frequent flyer status upfront, so I can tailor my response and prioritise loyalty customers without asking them to repeat themselves.
+* When I need to book a flight for a trip, I want to complete the entire process online, so I can confirm my travel plans without needing to call the airline.
+* When I am searching for a flight and a departure time window simultaneously, so I can get a shortlist of suitable options without manually comparing every result.
+* When my flight is delayed or cancelled, I want to receive an email immediately, so I can rebook or adjust my plans before travelling to the airport.
+* When I have booked a flight, I want to see my terminal information clearly in my booking confirmation, so I can navigate the airport without searching for departure boards or Googling on the way there.
+* When I am completing a booking, I want the full price including all fees to be shown from the start, so I am not surprised by additional charges at checkout and can decide with confidence.
+* When I want to reschedule my flight, I want to select a new available date and view any fare difference in the same process, so I can confirm the change easily and complete any additional payment without needing to contact staff separately.
+* When I want to update my profile information, I want to edit my personal information and contact details directly from the profile page, so I can keep my account information accurate and up to date.
 
 ---
 
-### Persona 4 — James Bailey, Flight Operations Analyst
+# Persona 2 — David O'Brien, Family Traveller
 
-| | |
-|---|---|
-| **Age** | 31 |
-| **Occupation** | Operations Analyst, EJO Air |
-| **Location** | EJO Air Head Office, Leeds |
-| **Tech confidence** | Very high — works with data tools and dashboards daily |
-| **Travel frequency** | Rarely travels; works behind the scenes |
+|                      |                        |
+| -------------------- | ---------------------- |
+| **Age**              | 42                     |
+| **Occupation**       | Primary School Teacher |
+| **Location**         | Bradford, UK           |
+| **Tech confidence**  | Moderate               |
+| **Travel frequency** | Once or twice a year   |
 
-**Background**
+## Background
 
-James works in EJO Air's operations team, analysing booking data to inform scheduling, pricing, and resource planning decisions. He needs access to reservation data across all flights to identify trends — which routes are most popular, when bookings peak, and how full individual flights are running. His insights directly influence how the airline allocates aircraft and staffing. He does not need to interact with passengers directly but is a critical internal user of the system.
-
-**Goals**
-
-- Access a complete, up-to-date view of all reservations across the network
-- Generate statistics on booking volumes per flight, most popular routes, and peak booking periods
-- Export or query data without relying on the engineering team for reports
-
-**Pain Points**
-
-- Reservation data is often siloed or only available via manual database exports
-- No self-service analytics view means he waits days for data he needs immediately
-- Inconsistent data formats make aggregating across flights error-prone
-
-**User Stories**
-
-- *As a flight analyst, I can see all reservations so that I can generate stats such as number of bookings per flight, most popular routes, and peak booking times.*
-
-**Job Stories**
-
-- When I am preparing a yearly review, I want to query all reservation data filtered by route and date range, so I can identify peak periods and make new insights and recommendations without manual data extraction.
-- When a new route launches, I want to monitor booking volumes in real time, so I can alert the operations team early if the flight is underperforming and intervention is needed.
+David books flights for family holidays with his wife and children. He mainly uses his phone for bookings and values simple interfaces and clear information. His biggest concern is making sure the family can stay together during travel and avoid unnecessary stress at the airport.
 
 ---
+
+## Goals
+
+* Secure seats together for the whole family
+* Receive disruption notifications before leaving home
+* Keep airport experiences simple and organised
+
+---
+
+## Pain Points
+
+* Families being separated across the cabin
+* Delays causing long waits with children at airports
+* Booking family travel can feel stressful and complicated
+
+---
+
+## Job Stories
+
+* When I am booking flights for my family, I want adjacent available seats to be clearly highlighted on the seat map, so I can select them in one step without paying a premium or risking my children being separated from me.
+* When my flight is delayed, I want to receive an email before I leave the house, so I can adjust our departure time and avoid an extended wait at the airport with young children.
+
+---
+
+# Persona 3 — Priya Sharma, Airline Front Desk Operator
+
+|                     |                                         |
+| ------------------- | --------------------------------------- |
+| **Age**             | 27                                      |
+| **Occupation**      | Customer Service Agent, EAJO Air        |
+| **Location**        | Manchester Airport                      |
+| **Tech confidence** | High                                    |
+| **Role**            | Front desk operations and admin support |
+
+## Background
+
+Priya works at the airline front desk and uses the internal dashboard daily to support passengers. She manages booking queries, flight disruptions, complaints, and operational updates. During busy periods she needs fast access to passenger and flight information to reduce queues and respond efficiently.
+
+---
+
+## Goals
+
+* View passenger booking details quickly
+* Monitor flight disruptions in real time
+* Review and reply to passenger complaints
+* Manage passenger information change requests
+* Search, filter, and update flight statuses
+* Use a single dashboard for operational tasks
+
+---
+
+## Pain Points
+
+* Multiple systems slow down support during busy periods
+* Delays and cancellations increase passenger frustration
+* Manual complaint handling takes too long
+* Flight information can be difficult to track quickly
+
+---
+
+## Job Stories
+
+* When a passenger arrives at my desk with a query, I want their booking details visible on a single screen, so I can resolve the issue quickly before the queue grows.
+* When a flight is delayed or cancelled, I want to see real-time status updates in one view, so I can manage the situation proactively rather than only responding to passengers as they arrive at my desk.
+* When a passenger’s information change request is accepted or rejected, I want the passenger to receive a notification on the website, so they are informed about the status of their request immediately.
+* When a passenger has any concerns or dissatisfaction with the website or airline service, I want them to be able to submit a complaint through the website, so I can review the issue and reply to them directly from the admin dashboard in a timely and supportive manner.
+* When I am using the admin dashboard, I want to search and filter flights, view their current status, and update flight status information when needed, so I can manage flight operations efficiently and keep passengers informed with accurate information.
+* When I am viewing the analytics dashboard, I want to generate reports using filter to get bookings per flight, most popular routes, and peak booking times with filters for date and season, so I can analyze booking trends and make better operational decisions.
+
+---
+
+# Persona 4 — James Bailey, Flight Operations Analyst
+
+|                      |                              |
+| -------------------- | ---------------------------- |
+| **Age**              | 31                           |
+| **Occupation**       | Operations Analyst, EAJO Air |
+| **Location**         | Leeds, UK                    |
+| **Tech confidence**  | Very high                    |
+| **Travel frequency** | Rarely travels               |
+
+## Background
+
+James works within EAJO Air’s operations team and focuses on analysing booking and route performance data. He relies on analytics dashboards and filtered reporting tools to support operational planning and identify trends across the airline network.
+
+---
+
+## Goals
+
+* Query reservation data efficiently
+* Analyse booking trends across routes and time periods
+* Generate operational reports independently
+
+---
+
+## Pain Points
+
+* Manual data exports slow down reporting
+* Limited filtering tools reduce efficiency
+* Delayed access to operational data impacts planning decisions
+
+---
+
+## Job Stories
+
+* When I am preparing a quarterly or annual review, I want to query all reservation data filtered by route and date range, so I can identify peak booking periods and produce recommendations without waiting for manual data exports.
