@@ -29,6 +29,9 @@ This page documents the coding standards we agreed on.
 
 ---
 
+## 可直接复制到 GitHub Markdown 的目录格式
+
+```text
 src/main/kotlin/com/flightbooking/
 ├── Application.kt
 ├── ChartService.kt
@@ -61,6 +64,7 @@ src/main/kotlin/com/flightbooking/
     ├── AircraftConfig.kt
     ├── Security.kt
     └── Utils.kt
+```
 
 ## Documentation
 
