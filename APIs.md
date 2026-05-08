@@ -252,26 +252,3 @@ data class Seat(
     isOccupied
 )
 ```
-
----
-
-## Database
-
-SQLite database at database/flights.db. Connections are managed through Database.getConnection() which returns a fresh connection per operation. All DAO methods use .use{} blocks to make sure connections are closed properly.
-
-### Key Tables
-
-| Table | Purpose |
-|---|---|
-| users | Passenger accounts (name, email, hashed password) |
-| admins | Admin accounts — stored separately from users for security |
-| airports | Airport reference data (IATA code, name, city, country, timezone) |
-| routes | Flight route templates (airports, terminals, schedule, aircraft type, prices) |
-| flights | Individual flight instances (date, route, status) |
-| seats | Seat inventory per flight, generated from aircraft config on first access |
-| bookings | Booking records (user, date, total price, status) |
-| booking_flights | Links bookings to one or more flights to support multi-leg journeys |
-| booking_passengers | Passenger details per booking (name, ID, type, assigned seat) |
-| frequent_flyer | Frequent flyer membership data (tier, points, miles balance) |
-| complaints | Customer complaints (user, content, status, admin reply) |
-| change_requests | Passenger info change requests pending admin approval |
