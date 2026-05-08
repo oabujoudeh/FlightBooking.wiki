@@ -31,6 +31,42 @@ These wireframes document design changes made after the initial wireframes were 
 
 **Why:** This was identified as essential during product owner discussions. Maddie (Participant A) specifically mentioned the difficulty of booking multi-leg flights to Australia, wanting to compare stopovers and total travel time in one view.
 
+### 5. Flight Rescheduling Feature
+**What changed:**
+A flight rescheduling feature was added to the booking management page, allowing passengers to select a new available flight date and pay any fare difference directly through the system.
+**Why:**
+During discussions around booking flexibility, it became clear that passengers needed a way to manage unexpected schedule changes without contacting airline staff. The updated design keeps the rescheduling process within a single workflow, reducing friction and supporting the job story of passengers wanting to independently change flights while clearly viewing any additional costs.
+
+### 6. Complaint Submission and Management
+**What changed:**
+A complaint submission feature was added to the website, alongside a complaint management interface in the admin dashboard where staff can review and reply to passenger concerns.
+**Why:**
+Feedback from interviews and persona analysis highlighted the importance of accessible customer support. Passengers needed a clear way to report dissatisfaction with the website or airline service, while staff required a centralised system to manage complaints efficiently. This supports Priya Sharma’s workflow by reducing the need to switch between multiple systems when responding to customers.
+
+### 7. Notification System for Passengers and Staff
+**What changed:**
+A notification system was introduced for both passengers and airline staff. Passengers now receive website notifications for events such as accepted or rejected information change requests, while staff receive operational updates related to flight status changes and customer requests.
+**Why:**
+Earlier wireframes relied heavily on manual checking and refresh behaviour, which increased the risk of missed updates. The revised notification system improves communication speed and visibility for both users and staff, supporting disruption management and helping passengers stay informed without repeatedly checking the system manually.
+
+### 8. Flight Route Map Visualisation
+**What changed:**
+A visual flight route map was added to the booking and flight details pages, showing the departure airport, destination airport, and overall flight route.
+**Why:**
+Earlier wireframes displayed route information only as text, which made it harder for passengers to quickly understand longer or connecting journeys. The updated route map provides a clearer visual overview of the trip and helps users confirm they selected the correct route, especially for international and multi-leg travel.
+
+### 9. Profile Information Management
+**What changed:** 
+The profile page was expanded to allow passengers to update their personal information and contact details directly through the website.
+**Why:**
+Initial wireframes treated profile information as mostly static, requiring passengers to contact support for changes. The updated design improves account management flexibility and supports the job story of users wanting to keep their personal and contact information accurate and up to date without relying on staff assistance.
+
+### 10. Passenger Information and ID Change Requests
+**What changed:**
+A request system was added allowing passengers to submit requests to change personal booking information or identification details associated with a flight booking. Airline staff can then review, accept, or reject these requests from the admin dashboard.
+**Why:**
+During workflow reviews, it became clear that sensitive booking details such as passenger names or ID information should not be editable instantly without staff oversight. The request-based process improves security and accuracy while still giving passengers a convenient way to correct mistakes or update important travel information.
+
 ---
 
 ## New Page: Admin Dashboard
@@ -50,9 +86,13 @@ The admin dashboard is shown when an admin user navigates to `/`. It contains:
    - Busiest routes (bar chart — top 10 routes by booking count)
 
 3. **Data tables:**
-   - Recent bookings (with search/filter bar) — booking ID, email, date, price, status
-   - Recent cancellations — booking ID, email, date, revenue lost
-   - Upcoming flights — flight number, date, departure time, route, price, status
+   - Reservation tracking by filter(date, user_id, status, etc.)
+   - Flight availability & Changes(change flight status - cancel, delay, schedule). Filter the result(date, flight status, etc.)
+   - Report Generation:  number of bookings per flight, the most popular routes, and peak booking times
+
+4. **interact with users:**
+   - accept/reject user's queries (request for change for passenger info)
+   - reply the complaint from users
 
 ### Design Decisions
 
