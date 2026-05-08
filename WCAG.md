@@ -52,8 +52,11 @@ Scanned at `http://localhost:8080`
 ### Login
 Scanned at `http://localhost:8080/login`
 
-**Result:** 0 issues detected. No changes required.
-<img width="1875" height="1138" alt="login" src="https://github.com/user-attachments/assets/e66ceee8-ab51-4069-af82-844c55063ac1" />
+**Result:*
+* 0 issues detected. No changes required.
+<img width="1875" height="1138" alt="login" src="https://github.com/user-attachments/assets/3d011bdb-f74d-411c-8945-6e0c248b187e" />
+
+
 
 
 
@@ -61,14 +64,16 @@ Scanned at `http://localhost:8080/login`
 Scanned at `http://localhost:8080/register`
 
 **Result:** 0 issues detected. No changes required.
-<img width="800" alt="Register :register" src="https://github.com/user-attachments/assets/e8f8ba6c-ba41-4779-9197-a767e4c469fe" />
+
+<img width="1874" height="1135" alt="Screenshot 2026-05-08 at 16 49 40" src="https://github.com/user-attachments/assets/c3d720ca-bc5e-4dce-87b4-e0da532feb82" />
 
 
 ### Payment
 Scanned at `http://localhost:8080/payment`
 
 **Result:** 0 issues detected. No changes required.
-<img width="1873" height="1134" alt="payment" src="https://github.com/user-attachments/assets/382384ae-1f20-4808-87be-db7c6207ecb3" />
+<img width="1869" height="1141" alt="Screenshot 2026-05-08 at 16 50 35" src="https://github.com/user-attachments/assets/3ba2398b-37b8-4f1e-a6d8-cce935899c00" />
+
 
 
 
