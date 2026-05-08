@@ -9,24 +9,26 @@ All frontend pages are rendered server-side using Pebble templates. The template
 Every page extends base.peb, which holds the shared HTML structure that all pages use. The exceptions are the password pages, which are standalone.
 
 ```
-base.peb
-├── searchFlight.peb     (Home / flight search)
-├── booking.peb          (Legacy home page — superseded by searchFlight.peb)
-├── login.peb            (Login form)
-├── register.peb         (Registration form)
-├── flights.peb          (Search results)
-├── confirmBooking.peb   (Seat selection + passenger details)
-├── reschedule_seats.peb (Seat selection for rescheduled bookings)
-├── editBooking.peb      (Edit an existing booking)
-├── update_info.peb      (Passenger info change request form)
-├── payment.peb          (Payment page)
-├── payment-success.peb  (Payment confirmation)
-├── profile.peb          (User profile + booking list)
-├── complaint.peb        (Submit a complaint + complaint history)
-├── adminHome.peb        (Admin dashboard)
-├── admin_requests.peb   (Admin — pending passenger info change requests)
-└── admin_complaints.peb (Admin — view and reply to complaints)
-```
+base.peb — global layout wrapper used by all pages.
+searchFlight.peb — home / flight search page.
+flights.peb — search results page showing outbound and optional return flights.
+confirmBooking.peb — booking confirmation page with passenger details and seat selection.
+payment.peb — payment entry page.
+payment-success.peb — payment confirmation page.
+profile.peb — user profile page with active bookings and loyalty points.
+bookingDetail.peb — booking detail page for reservation review, cancellation, and updates.
+editProfile.peb — edit account profile page.
+updateInfo.peb — passenger information change request page.
+updateContact.peb — booking contact information update page.
+complaint.peb — user complaint submission and history page.
+login.peb — login page.
+register.peb — registration page.
+forgotPwd.peb — forgot password request page.
+reset-password.peb — password reset page.
+adminHome.peb — admin dashboard homepage.
+adminRequests.peb — admin pending change request review page.
+adminComplaints.peb — admin complaint management and reply page.
+rescheduleSeats.peb — reschedule seat selection page.
 
 forgotPwd.peb and reset-password.peb do not extend base.peb — they are simple standalone pages.
 
