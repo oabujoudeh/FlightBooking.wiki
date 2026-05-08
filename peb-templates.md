@@ -37,7 +37,7 @@ Updated .peb Page List (Current Code)
 
 The following list is based on the actual .peb templates and current routing in the repository.
 
-base.peb — Master Layout
+**base.peb — Master Layout**
 
 Shared wrapper used by every page. Contains the navbar, skip-to-content link, and the main content landmark. Child pages fill in:
 
@@ -46,7 +46,9 @@ head — extra head content
 content — main body
 When logged in, the navbar shows Profile and Complaint links. When not logged in, it shows Login instead.
 
-searchFlight.peb — Home Page
+
+
+**searchFlight.peb — Home Page**
 
 Landing page with hero branding and the flight booking form. Lets users choose:
 
@@ -57,7 +59,9 @@ travel dates
 swap departure/destination
 Also includes a sidebar for announcements.
 
-login.peb — Login Page
+
+
+**login.peb — Login Page**
 
 Centered card on a gradient background. Has email/password fields, a forgot password link, and a register link. Shows an error message on invalid login and preserves the referring page so the user can be redirected back after login.
 
@@ -72,7 +76,9 @@ email
 password
 Shows registration errors and links back to login.
 
-forgotPwd.peb — Forgot Password
+
+
+**forgotPwd.peb — Forgot Password**
 
 Minimal standalone page with an email input and submit button. Sends a one-time code to the user’s email.
 
@@ -84,7 +90,9 @@ Standalone page that shows the user’s email and asks for:
 new password
 Used to complete password reset.
 
-flights.peb — Flight Results
+
+
+**flights.peb — Flight Results**
 
 Displays search results. Shows:
 
@@ -93,7 +101,9 @@ connecting flights with both legs, layover duration, and connection airport
 return trip results in a second section
 User selects a flight and proceeds to booking.
 
-confirmBooking.peb — Seat Selection and Passenger Details
+
+
+**confirmBooking.peb — Seat Selection and Passenger Details**
 
 Most complex template. Has two panels:
 
@@ -130,27 +140,38 @@ passenger info/update actions
 contact update actions
 This is the current booking edit/detail page.
 
-editProfile.peb — Edit Profile
+
+**editProfile.peb — Edit Profile**
 
 User profile edit page. Lets a logged-in user update personal name and email.
 
-updateInfo.peb — Passenger Info Change Request
+
+
+**updateInfo.peb — Passenger Info Change Request**
 
 Form that lets a user request a passenger name or ID change for an existing booking. The request is sent to admin for approval instead of applying immediately.
 
-updateContact.peb — Contact Info Update
+
+
+**updateContact.peb — Contact Info Update**
 
 Page for updating booking contact details like email and phone for an existing booking.
 
-payment.peb — Payment
+
+
+**payment.peb — Payment**
 
 Shown after passenger details are confirmed. Displays total price and collects payment details. On submission, the booking is created and the user moves to payment success.
 
-payment-success.peb — Payment Success
+
+
+**payment-success.peb — Payment Success**
 
 Confirmation page shown after successful payment. Confirms booking creation and prompts the user to view their profile.
 
-profile.peb — User Profile
+
+
+**profile.peb — User Profile**
 
 Shows the logged-in user’s bookings as a list of cards. Each booking card includes:
 
@@ -161,11 +182,11 @@ price
 flight details
 Also includes logout and navigation to personal info and complaint sections.
 
-complaint.peb — Submit a Complaint
+**complaint.peb — Submit a Complaint**
 
 Allows a logged-in user to submit a free-text complaint. Also shows the user’s complaint history with status and admin replies.
 
-adminHome.peb — Admin Dashboard
+**adminHome.peb — Admin Dashboard**
 
 Admin homepage shown instead of the normal landing page for admin users. Includes:
 
