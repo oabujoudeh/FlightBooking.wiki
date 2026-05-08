@@ -81,7 +81,7 @@ Stores passenger information associated with a booking, including identification
 | `booking_id`   | References the related booking in `bookings.booking_id` |
 | `full_name`    | Full name of the passenger                              |
 | `id_number`    | Identification or passport number of the passenger      |
-| `type`         | Passenger type (e.g. `Adult`, `Child`, `Infant`)        |
+| `type`         | Passenger type (e.g. `Adult`, `Child`)        |
 | `seat_id`      | References the assigned seat in `seats.seat_id`         |
 
 ### `bookings` — Booking Header
@@ -94,10 +94,10 @@ The top-level record for each reservation. A single booking can cover multiple p
 | `user_id`       | The user who made the booking, references `users.user_id` |
 | `booking_date`  | Timestamp when the booking was created                    |
 | `total_price`   | Total amount charged for the booking                      |
-| `status`        | Booking status (e.g. `Confirmed`, `Cancelled`)            |
+| `status`        | Booking status (e.g. `confirmed`, `cancelled`)            |
 | `contact_email` | Contact email associated with the booking                 |
 | `contact_phone` | Contact phone number associated with the booking          |
-| `trip_type`     | Type of journey (e.g. `One-way`, `Return`)                |
+| `trip_type`     | Type of journey (e.g. `oneway`, `return`)                |
 
 ## Module 4: User Requests
 
@@ -170,7 +170,7 @@ Stores seat-level information for each flight, including seat allocation, class 
 | ------------- | ------------------------------------------------------------------------- |
 | `seat_id`     | Auto-increment primary key                                                |
 | `flight_id`   | References the related flight in `flights.flight_id`                      |
-| `seat_number` | Seat identifier (e.g. 12A, 3C)                                            |
+| `seat_number` | Seat identifier (e.g. 12A,3C)                                            |
 | `class`       | Seat class (e.g. Economy, Business, First)                                |
 | `is_occupied` | Indicates whether the seat is already taken (0 = available, 1 = occupied) |
 
