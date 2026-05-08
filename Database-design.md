@@ -197,3 +197,26 @@ Internal SQLite system table used to track the last sequence number for tables t
 | `name` | Name of the table that uses AUTOINCREMENT     |
 | `seq`  | Last used auto-increment value for that table |
 
+## Entity Relationship Overview
+
+```
+airports ←── routes ──→ airports
+               ↓
+            flights
+            flights ──→ seats
+               ↓
+       booking_flights ──→ bookings ──→ users ──→ frequent_flyer
+                               ↓
+                      booking_passengers
+                               ↓            ↓
+                      booking_passengers  complaints
+                                          change_requests
+```
+
+ 
+- A **route** connects two **airports** and generates many **flights** over time
+- A **booking** belongs to one **user** and can contain multiple **flight legs** and **passengers**
+- **frequent_flyer** is an optional one-to-one extension of a user account
+- **frequent_flyer** is an optional one-to-one extension of a user account
+- **seats** records the full seat map for each flight instance, tracking occupancy per seat
+- **complaints** and **change_requests** are both user-initiated support records managed through an admin approval workflow
