@@ -2,10 +2,8 @@
  
 ## Overview
  
-This database is built on **SQLite** and powers the flight booking platform, covering airport and route management, flight scheduling, user accounts, frequent flyer programs, booking management, customer complaints, and information change requests. It consists of **13 tables** organised into the following modules:
+This database is built on **SQLite** and powers the flight booking platform, covering airport and route management, flight scheduling, user accounts, booking management, customer complaints, and information change requests. It consists of **13 tables** organised into the following modules:
  
-<img width="1073" height="993" alt="Screenshot 2026-05-07 at 17 51 58" src="https://github.com/user-attachments/assets/e66b60ba-1fec-48c2-b858-b1b564ef3457" />
-
 
 ## Module 1: Administration
 
@@ -73,8 +71,6 @@ Links bookings to their associated flights. Supports bookings containing multipl
 | `flight_id`         | References the associated flight in `flights.flight_id`  |
 | `flight_sequence`   | Order of the flight segment within the booking itinerary |
 
-## Module 3: Bookings
-
 ### `booking_passengers` — Passenger Details
 
 Stores passenger information associated with a booking, including identification details and assigned seats.
@@ -87,8 +83,6 @@ Stores passenger information associated with a booking, including identification
 | `id_number`    | Identification or passport number of the passenger      |
 | `type`         | Passenger type (e.g. `Adult`, `Child`, `Infant`)        |
 | `seat_id`      | References the assigned seat in `seats.seat_id`         |
-
-## Module 3: Bookings
 
 ### `bookings` — Booking Header
 
@@ -119,8 +113,6 @@ Stores requests submitted by users to change personal or contact information, al
 | `status`      | Current request status (`pending`, `accepted`, `rejected`)    |
 | `completed`   | Indicates whether the request has been processed              |
 
-## Module 4: User Requests
-
 ### `complaints` — Customer Complaints
 
 Stores complaints submitted by users regarding the website or airline services, including administrator replies and complaint status tracking.
@@ -150,8 +142,6 @@ Stores scheduled flight instances, including departure and arrival times, route 
 | `overnight`           | Indicates whether the flight arrives on the following day                                      |
 | `status`              | Current operational flight status (`Scheduled`, `Delayed`, `Cancelled`, `Departed`, `Arrived`) |
 
-## Module 5: Flights
-
 ### `routes` — Flight Route Information
 
 Stores detailed route-level flight information including airports, terminals, aircraft assignments, scheduling data, seasonal availability, and pricing per cabin class.
@@ -171,8 +161,6 @@ Stores detailed route-level flight information including airports, terminals, ai
 | `price_economy`         | Economy class base price             |
 | `price_business`        | Business class base price            |
 | `price_first`           | First class base price               |
-
-## Module 5: Flights
 
 ### `seats` — Seat Availability
 
@@ -196,27 +184,3 @@ Internal SQLite system table used to track the last sequence number for tables t
 | ------ | --------------------------------------------- |
 | `name` | Name of the table that uses AUTOINCREMENT     |
 | `seq`  | Last used auto-increment value for that table |
-
-## Entity Relationship Overview
-
-```
-airports ←── routes ──→ airports
-               ↓
-            flights
-            flights ──→ seats
-               ↓
-       booking_flights ──→ bookings ──→ users ──→ frequent_flyer
-                               ↓
-                      booking_passengers
-                               ↓            ↓
-                      booking_passengers  complaints
-                                          change_requests
-```
-
- 
-- A **route** connects two **airports** and generates many **flights** over time
-- A **booking** belongs to one **user** and can contain multiple **flight legs** and **passengers**
-- **frequent_flyer** is an optional one-to-one extension of a user account
-- **frequent_flyer** is an optional one-to-one extension of a user account
-- **seats** records the full seat map for each flight instance, tracking occupancy per seat
-- **complaints** and **change_requests** are both user-initiated support records managed through an admin approval workflow
