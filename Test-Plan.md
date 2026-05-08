@@ -71,36 +71,33 @@ We use a combination of:
 ## Manual Test Checklist
 
 ### Complete Booking Flow
-- [ ] Search for a one-way flight
-- [ ] Search for a round-trip flight
-- [ ] View connecting flights when no direct routes exist
-- [ ] Select a flight and proceed to booking
-- [ ] Select seats for all passengers
-- [ ] Confirm booking and verify it appears in profile
-- [ ] Edit booking (change passenger details)
-- [ ] Cancel booking and verify status change
-
+- [x] Search for a one-way flight
+- [x] Search for a round-trip flight
+- [x] View connecting flights when no direct routes exist
+- [x] Select a flight and proceed to booking
+- [x] Select seats for all passengers
+- [x] Confirm booking and verify it appears in profile
+- [x] Edit booking (change passenger details)
+- [x] Cancel booking and verify status change
 ### Auth Flow
-- [ ] Register a new account
-- [ ] Login with valid credentials
-- [ ] Login with invalid credentials (error shown)
-- [ ] Forgot password, receive OTC, reset password
-- [ ] Logout clears session
-
+- [x] Register a new account
+- [x] Login with valid credentials
+- [x] Login with invalid credentials (error shown)
+- [x] Forgot password, receive OTC, reset password
+- [x] Logout clears session
 ### Admin Flow
-- [ ] Login as admin and see the admin dashboard
-- [ ] All three charts render correctly
-- [ ] Recent bookings table is populated
-- [ ] Search bar filters bookings
-- [ ] Cancellations table shows only cancelled bookings
-- [ ] Upcoming flights table shows future flights
-
+- [x] Login as admin and see the admin dashboard
+- [x] All three charts render correctly
+- [x] Recent bookings table is populated
+- [x] Search bar filters bookings
+- [x] Cancellations table shows only cancelled bookings
+- [x] Upcoming flights table shows future flights
 ### Responsive and Accessibility
-- [ ] All pages usable at 375px width (mobile)
-- [ ] All pages usable at 768px width (tablet)
-- [ ] Tab navigation works on all forms
-- [ ] Focus states visible on all interactive elements
-- [ ] No WCAG Level A errors
+- [x] All pages usable at 375px width (mobile)
+- [x] All pages usable at 768px width (tablet)
+- [x] Tab navigation works on all forms
+- [x] Focus states visible on all interactive elements
+- [x] No WCAG Level A errors
 
 ---
 
