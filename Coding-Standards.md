@@ -29,39 +29,38 @@ This page documents the coding standards we agreed on.
 
 ---
 
-## File Organisation
-
-```
 src/main/kotlin/com/flightbooking/
-├── Application.kt              # Entry point
-├── Routing.kt                  # All HTTP routes
-├── UserSession.kt              # Session data class and helpers
-├── ChartService.kt             # Server-side chart generation
+├── Application.kt
+├── ChartService.kt
+├── Routing.kt
+├── UserSession.kt
 ├── Config/
-│   ├── Database.kt             # SQLite connection
-│   └── Templating.kt          # Pebble engine config
+│   ├── Database.kt
+│   └── Templating.kt
 ├── DAO/
-│   ├── UserDAO.kt              # User and booking operations
-│   ├── FlightDAO.kt            # Flight search
-│   ├── SeatDAO.kt              # Seat generation and retrieval
-│   ├── AirportDAO.kt           # Airport autocomplete
-│   └── AdminDAO.kt             # Admin analytics queries
+│   ├── AdminDAO.kt
+│   ├── AirportDAO.kt
+│   ├── ComplaintDAO.kt
+│   ├── FlightDAO.kt
+│   ├── SeatDAO.kt
+│   └── UserDAO.kt
 ├── DTO/
-│   └── FlightDTO.kt            # FlightDisplayDTO for search results
+│   └── FlightDisplayDTO.kt
 ├── Model/
-│   ├── Flight.kt               # Flight and ConnectingFlight data classes
-│   ├── Seat.kt                 # Seat data class
-│   └── User.kt                 # User data class
+│   ├── Flight.kt
+│   ├── FlightNotification.kt
+│   ├── PendingBooking.kt
+│   ├── PendingReschedule.kt
+│   ├── Seat.kt
+│   └── User.kt
 ├── Service/
-│   ├── EmailService.kt         # SMTP email sending
-│   └── OTC.kt                  # One-time codes for password reset
+│   ├── EmailService.kt
+│   ├── FlightNotificationService.kt
+│   └── OTC.kt
 └── Util/
-    ├── AircraftConfig.kt       # Aircraft seat layouts
-    ├── Security.kt             # Password hashing (BCrypt)
-    └── Utils.kt                # Shared utility functions
-```
-
----
+    ├── AircraftConfig.kt
+    ├── Security.kt
+    └── Utils.kt
 
 ## Documentation
 
