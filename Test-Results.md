@@ -70,6 +70,9 @@ This page tracks the results of testing performed throughout the project.
 All automated tests are run via ./gradlew test and enforced through a GitHub Actions CI/CD pipeline on every push and pull request to main.
 
 ### Test Summary
+<img width="1245" height="893" alt="Screenshot 2026-05-08 at 16 52 28" src="https://github.com/user-attachments/assets/40dfaf13-a4c6-4650-b97e-486cf2bb2220" />
+
+
 <img width="2524" height="974" alt="Screenshot 2026-05-08 162917" src="https://github.com/user-attachments/assets/4c994866-2a55-4569-a69c-5dfc467ee694" />
 
 Tests are automatically run on every push and pull request to main via GitHub Actions.
