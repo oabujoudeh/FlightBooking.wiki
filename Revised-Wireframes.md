@@ -143,6 +143,46 @@ The colour scheme was chosen to convey trust, professionalism, and a premium fee
 
 ---
 
+## Page-by-Page Flow
+
+### Regular User Flow
+
+1. Home (`/`) — public home page renders `searchFlight.peb` with the hero and flight search form.
+   - If the session user is admin, `/` instead renders `adminHome.peb` as the admin dashboard.
+2. Search Flights (`POST /search-flights`) — processes the flight search and renders `flights.peb` with outbound and optional return results.
+   - Autocomplete backend: `GET /search-airports?q=...`
+3. Confirm Booking (`POST /book-flights`) — builds the booking summary, passenger form, and interactive seat maps in `confirmBooking.peb`.
+4. Confirm Booking Submit (`POST /confirm-booking`) — stores a pending booking in session and redirects to `/payment`.
+5. Payment (`GET /payment`) — displays `payment.peb` with the current payment total.
+6. Payment Submit (`POST /payment`) — finalises the booking, creates the booking record, and redirects to `/payment-success?bookingId=X`.
+7. Payment Success (`GET /payment-success`) — shows confirmation and booking next actions on `payment-success.peb`.
+8. Profile (`GET /profile`) — shows active bookings, loyalty points, profile summary, and booking actions on `profile.peb`.
+9. Profile Edit (`GET /profile/edit`, `POST /profile/edit`) — edit personal name/email and save changes.
+10. Booking Detail (`GET /booking-detail?id=X`) — view full reservation details on `bookingDetail.peb`.
+    - Cancel booking: `POST /cancel-booking`
+    - Update passenger info: `GET /update-passenger-info?bookingId=X`
+    - Update contact info: `GET /update-contact-info?bookingId=X`, `POST /update-contact-info`
+    - Submit info-change request: `POST /submit-info-request`
+
+### Reschedule Flow
+
+1. Search reschedule flights (`GET /reschedule/flights?bookingId=X&departureDate=YYYY-MM-DD&returnDate=YYYY-MM-DD`) — re-run search for new flights and render `flights.peb` with reschedule flags.
+2. Choose seats for reschedule (`POST /reschedule/select-seats`) — build the reschedule seat-selection page in `rescheduleSeats.peb`.
+3. Confirm reschedule (`POST /reschedule/confirm`) — if ticket difference is positive, redirect to `/payment?totalPrice=...&reschedule=true`; if free, execute the reschedule and redirect to `/booking-detail?id=X&rescheduled=true`.
+
+### Complaint Flow
+
+1. User complaint page (`GET /complaint`) — render `complaint.peb` to submit and view user complaints.
+2. Submit complaint (`POST /complaint`) — save the complaint and re-render `complaint.peb` with feedback.
+
+### Auth Flow
+
+1. Login (`GET /login`, `POST /login`) — email and password login, then redirect back to the referring page or `/profile`.
+2. Register (`GET /register`, `POST /register`) — full name, email, password registration, then redirect to `/login`.
+3. Forgot Password (`GET /forgot-password`, `POST /forgot-password`) — enter email to request a password reset OTC.
+4. Reset Password (`POST /reset-password`) — submit OTC and new password to restore account access.
+5. Logout (`GET /logout`) — clear session and redirect to `/`.
+
 ### Admin Flow
 
 1. Admin dashboard (`GET /`) — admin users see `adminHome.peb`, including:
