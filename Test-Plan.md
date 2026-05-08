@@ -106,7 +106,7 @@ We use a combination of:
 
 ## CI/CD — Continuous Integration
 
-Tests run automatically using GitHub Actions. The workflow at .github/workflows/test.yml runs ./gradlew test on every push to main and every pull request targeting main.
+Tests run automatically using GitHub Actions. The workflow at `.github/workflows/test.yml` runs `./gradlew test` on every push to main and every pull request targeting main.
 
 The pipeline uses Ubuntu with Java 21 (Temurin distribution). This means no broken code can reach the main branch without tests passing first.
 
