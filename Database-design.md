@@ -38,7 +38,6 @@ Stores passenger account information including authentication details and profil
  
 - A **route** connects two **airports** and generates many **flights** over time
 - A **booking** belongs to one **user** and can contain multiple **flight legs** and **passengers**
-- **frequent_flyer** is an optional one-to-one extension of a user account
 - **seats** records the full seat map for each flight instance, tracking occupancy per seat
 - **complaints** and **change_requests** are both user-initiated support records managed through an admin approval workflow
 
