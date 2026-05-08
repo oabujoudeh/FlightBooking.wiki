@@ -30,125 +30,167 @@ adminRequests.peb — admin pending change request review page.
 adminComplaints.peb — admin complaint management and reply page.
 rescheduleSeats.peb — reschedule seat selection page.
 
-forgotPwd.peb and reset-password.peb do not extend base.peb — they are simple standalone pages.
 
 ---
 
-## base.peb — Master Layout
+Updated .peb Page List (Current Code)
 
-This is the shared wrapper that every page slots into. It contains the navbar, the skip-to-content link for keyboard users, and the main landmark element that the page content goes inside.
+The following list is based on the actual .peb templates and current routing in the repository.
 
-When the user is logged in the navbar shows a Profile link and a Complaint link. When not logged in it shows a Login link instead.
+base.peb — Master Layout
 
-The template exposes three blocks that child pages fill in: title for the page title, head for any extra head content, and content for the main page body.
+Shared wrapper used by every page. Contains the navbar, skip-to-content link, and the main content landmark. Child pages fill in:
 
----
+title — page title
+head — extra head content
+content — main body
+When logged in, the navbar shows Profile and Complaint links. When not logged in, it shows Login instead.
 
-## searchFlight.peb — Home Page
+searchFlight.peb — Home Page
 
-The landing page. Has a hero section at the top with the airline branding, then a booking form below it. The form lets users choose one-way or return, pick the number of adults and children, type in departure and destination airports (with live autocomplete), and select travel dates. There is also a swap button to flip the departure and destination around. A sidebar next to the form shows travel announcements.
+Landing page with hero branding and the flight booking form. Lets users choose:
 
----
+one-way or return
+adults and children
+departure and destination airports with live autocomplete
+travel dates
+swap departure/destination
+Also includes a sidebar for announcements.
 
-## login.peb — Login Page
+login.peb — Login Page
 
-A simple centred card on a gradient background. Has email and password fields, a link to the forgot password page, and a link to register. If the login fails, an error message appears. It also captures where the user came from so it can redirect them back after they log in.
+Centered card on a gradient background. Has email/password fields, a forgot password link, and a register link. Shows an error message on invalid login and preserves the referring page so the user can be redirected back after login.
 
----
+register.peb — Registration Page
 
-## register.peb — Registration Page
+Same card layout as login. Collects:
 
-Same card layout as the login page. Has fields for first name, middle name (optional), last name, email, and password. Shows an error message if something goes wrong during registration, with a link back to login for users who already have an account.
+first name
+middle name (optional)
+last name
+email
+password
+Shows registration errors and links back to login.
 
----
+forgotPwd.peb — Forgot Password
 
-## forgotPwd.peb — Forgot Password
+Minimal standalone page with an email input and submit button. Sends a one-time code to the user’s email.
 
-A minimal standalone page with just an email input and a submit button. Submitting it sends a one-time code to the user's email address.
+reset-password.peb — Reset Password
 
----
+Standalone page that shows the user’s email and asks for:
 
-## reset-password.peb — Reset Password
+6-digit code
+new password
+Used to complete password reset.
 
-Another standalone page. Shows the user's email, then asks them to enter the 6-digit code they received and choose a new password.
+flights.peb — Flight Results
 
----
+Displays search results. Shows:
 
-## flights.peb — Flight Results
+direct flight cards with departure/arrival times, airports, terminals, duration, price
+connecting flights with both legs, layover duration, and connection airport
+return trip results in a second section
+User selects a flight and proceeds to booking.
 
-Shows the results after a user searches for a flight. Direct flights appear as cards showing departure and arrival times, airport names, terminals, duration, and price. Connecting flights are shown separately with both legs visible, the layover duration, and the connecting airport. For return trips there is a second section for the return leg. The user picks a flight and submits the form to move to the booking step.
+confirmBooking.peb — Seat Selection and Passenger Details
 
----
+Most complex template. Has two panels:
 
-## confirmBooking.peb — Seat Selection and Passenger Details
+left: passenger forms
+right: interactive seat map
+Passenger forms require:
 
-The most complex template in the project. It has two panels side by side — passenger forms on the left and an interactive seat map on the right.
+full name
+ID/passport number
+seat selection
+Seat map:
 
-The passenger forms have one section per traveller. Each person needs a full name, an ID or passport number, and a seat selected from the map. Clicking Select Seat activates the map for that passenger.
+stays fixed while forms scroll
+colour codes seats by class
+highlights exit rows
+greys out occupied seats
+prevents duplicate selection
+is managed with JavaScript to keep the active passenger and selection logic in sync
+rescheduleSeats.peb — Reschedule Seat Selection
 
-The seat map stays fixed on screen while the forms scroll. Seats are colour coded by class and exit rows are highlighted. Occupied seats are greyed out and cannot be selected. JavaScript manages which passenger is active, handles seat clicks, prevents the same seat being picked twice, and validates the form before submission.
+Used during the reschedule flow. Works like confirmBooking.peb, but:
 
----
+pre-fills passenger names from the original booking
+shows price difference summary
+indicates whether the change is free or if extra payment is due
+bookingDetail.peb — Booking Detail
 
-## reschedule_seats.peb — Reschedule Seat Selection
+Shows an existing booking from profile. Displays:
 
-Shown during the rebooking flow when a user reschedules an existing flight. Works the same way as confirmBooking.peb but pre-fills passenger names from the original booking and shows a price difference summary — how much extra is owed if the new flight is more expensive, or that the change is free if it is cheaper.
+full reservation summary
+flight details
+cancellation option
+passenger info/update actions
+contact update actions
+This is the current booking edit/detail page.
 
----
+editProfile.peb — Edit Profile
 
-## editBooking.peb — Edit Booking
+User profile edit page. Lets a logged-in user update personal name and email.
 
-Shown when a user wants to change an existing booking from their profile. Displays the booking summary and flight details, and lets the user update passenger names and ID numbers. Seat and passenger type are shown but cannot be changed. There is also a button to cancel the booking entirely and a button to start the reschedule flow.
+updateInfo.peb — Passenger Info Change Request
 
----
+Form that lets a user request a passenger name or ID change for an existing booking. The request is sent to admin for approval instead of applying immediately.
 
-## update_info.peb — Passenger Info Change Request
+updateContact.peb — Contact Info Update
 
-A form that lets a user request a change to their passenger name or ID number on an existing booking. The request is sent to an admin for approval rather than applied immediately.
+Page for updating booking contact details like email and phone for an existing booking.
 
----
+payment.peb — Payment
 
-## payment.peb — Payment
+Shown after passenger details are confirmed. Displays total price and collects payment details. On submission, the booking is created and the user moves to payment success.
 
-Shown after the passenger details are confirmed. Displays the total price and collects payment. On submission the booking is created and the user is redirected to the payment success page.
+payment-success.peb — Payment Success
 
----
+Confirmation page shown after successful payment. Confirms booking creation and prompts the user to view their profile.
 
-## payment-success.peb — Payment Success
+profile.peb — User Profile
 
-A confirmation page shown after a successful payment. Confirms the booking has been created and prompts the user to view their profile.
+Shows the logged-in user’s bookings as a list of cards. Each booking card includes:
 
----
+booking ID
+date
+status
+price
+flight details
+Also includes logout and navigation to personal info and complaint sections.
 
-## profile.peb — User Profile
+complaint.peb — Submit a Complaint
 
-Shows the logged-in user's bookings as a list of cards. Each card shows the booking ID, date, status, price, and the full flight details for that booking. There is an edit link on each card, a logout button, and navigation to personal info and EAJO Miles sections.
+Allows a logged-in user to submit a free-text complaint. Also shows the user’s complaint history with status and admin replies.
 
----
+adminHome.peb — Admin Dashboard
 
-## complaint.peb — Submit a Complaint
+Admin homepage shown instead of the normal landing page for admin users. Includes:
 
-Lets a logged-in user submit a complaint in a free-text field. Below the form, the page shows the user's full complaint history with the status of each one (pending or resolved) and the admin reply when one has been sent.
+header buttons for Pending Requests and Complaints
+registered users count
+charts: bookings over time, booking status breakdown, busiest routes
+tables for recent bookings, recent cancellations, upcoming flights
+flight status tracker and filters
+adminRequests.peb — Pending Info Change Requests
 
----
+Admin-only page listing passenger info change requests. Each request shows:
 
-## adminHome.peb — Admin Dashboard
+user
+requested change
+Approve/Reject buttons
+adminComplaints.peb — Complaints
 
-Shown instead of the normal home page when an admin logs in. Has a header row with buttons for Pending Requests and Complaints, and a registered users count. Below that is a grid of three charts — bookings over time, booking status breakdown, and busiest routes. The main area has tables covering recent bookings, recent cancellations, upcoming flights, and a flight status tracker.
+Admin-only page listing passenger complaints. Each entry shows:
 
----
-
-## admin_requests.peb — Pending Info Change Requests
-
-An admin-only page listing all passenger info change requests that are waiting for approval. Each row shows the user, the requested change, and Approve/Reject buttons.
-
----
-
-## admin_complaints.peb — Complaints
-
-An admin-only page listing all complaints submitted by passengers. Each row shows the user's email, the complaint content, the date, the current status, and a reply form for pending complaints. Once a reply is sent the status is set to resolved.
-
----
+user email
+complaint content
+date
+status
+reply form
+After reply, the complaint is marked resolved.
 
 ## Template Variables
 
